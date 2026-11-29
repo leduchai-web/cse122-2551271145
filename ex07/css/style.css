@@ -1,0 +1,83 @@
+:root {
+    --do-chu-dao: #C8102E;
+    --hong-nhat: #FBE3E8;
+    --mau-trang: #FFFFFF;
+    --rong-khung: 860px;
+    --mau-ke-doc: #E5E5E5;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 32px 16px;
+    background-color: #F2F2F2;
+    font-family: "Times New Roman", Georgia, serif;
+}
+
+.khung-km {
+    width: var(--rong-khung);
+    max-width: 100%;
+    margin: 0 auto;
+    background-color: var(--mau-trang);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+.khung-km header {
+    padding: 14px;
+    font-size: 1.35rem;
+    font-weight: bold;
+    text-align: center;
+    background-color: var(--do-chu-dao);
+    color: var(--mau-trang);
+}
+
+.dai-phu {
+    padding: 7px;
+    font-weight: 700;
+    text-align: center;
+    background-color: var(--hong-nhat);
+    color: var(--do-chu-dao);
+}
+
+.than-bai {
+    display: grid;
+    grid-template-columns: 1fr 1px 1fr;
+}
+
+.ke-doc {
+    background-color: var(--mau-ke-doc);
+}
+
+.cot {
+    padding: 18px 20px 24px;
+}
+
+.cot::after {
+    content: "";
+    display: block;
+    clear: both;
+}
+
+.anh-sp {
+    float: right;
+    margin: 0 0 12px 16px;
+}
+
+.muc,
+.giai {
+    margin: 0 0 14px;
+    line-height: 1.7;
+    text-align: justify;
+}
+
+.giai {
+    padding-left: 18px;
+}
+
+.muc:last-child,
+.giai:last-child {
+    margin-bottom: 0;
+}

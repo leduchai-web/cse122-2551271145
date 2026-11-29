@@ -1,0 +1,114 @@
+:root {
+    --xan-cv: #1565C0;
+    --xan-cv-tham: #0d3f7a;
+    --mau-trang: #FFFFFF;
+    --xan-nhat: #e3ebf5;
+    --rong-the-cv: 860px;
+    --duong-kinh-avatar: 110px;
+    --go-chip: 999px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 32px 16px;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.the-cv {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    width: var(--rong-the-cv);
+    max-width: 100%;
+    margin: 0 auto;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(21, 101, 192, 0.18);
+}
+
+.cot-trai {
+    padding: 28px 22px;
+    background: linear-gradient(180deg, var(--xan-cv), var(--xan-cv-tham));
+    color: var(--mau-trang);
+}
+
+.avatar {
+    width: var(--duong-kinh-avatar);
+    height: var(--duong-kinh-avatar);
+    margin: 0 auto 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: var(--mau-trang);
+    color: var(--xan-cv);
+    font-size: 2.2rem;
+    font-weight: 700;
+}
+
+.cot-trai h1 {
+    margin: 0;
+    font-size: 22px;
+    text-align: center;
+}
+
+.chuc-danh {
+    margin: 4px 0 24px;
+    text-align: center;
+}
+
+.lien-he {
+    margin: 0;
+    padding: 0;
+    list-style-type: none;
+    text-align: left;
+    line-height: 1.9;
+}
+
+.cot-phai {
+    padding: 24px 30px 28px;
+    background-color: var(--mau-trang);
+    color: #1A1A1A;
+}
+
+.cot-phai h3 {
+    margin: 22px 0 10px;
+    padding-bottom: 6px;
+    font-size: 17px;
+    color: var(--xan-cv);
+    border-bottom: 2px solid var(--xan-nhat);
+}
+
+.cot-phai h3:first-child {
+    margin-top: 0;
+}
+
+.cot-phai p {
+    margin: 0;
+    line-height: 1.7;
+    text-align: justify;
+}
+
+.danh-sach-chip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style-type: none;
+}
+
+.chip {
+    padding: 5px 14px;
+    border-radius: var(--go-chip);
+    background-color: var(--xan-nhat);
+    color: var(--xan-cv);
+    font-size: 14px;
+}
+
+.lien-ket a {
+    color: var(--xan-cv);
+}

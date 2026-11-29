@@ -1,0 +1,127 @@
+:root {
+    --xan-chuyen-muc: #1668C1;
+    --xan-tieu-de-bai: #1668C1;
+    --ruong-menu: 210px;
+    --rong-anh-thu-nho: 140px;
+    --kem-te: #F3F6FA;
+    --vi-nhe: #D7E2EF;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 24px;
+    font-family: "Times New Roman", Georgia, serif;
+    color: #1A1A1A;
+}
+
+.dau-trang h1 {
+    margin: 0 0 22px;
+    font-size: 28px;
+    text-align: center;
+    color: var(--xan-chuyen-muc);
+}
+
+.bo-cuc {
+    display: grid;
+    grid-template-columns: var(--ruong-menu) 1fr;
+    gap: 24px;
+    max-width: 980px;
+    margin: 0 auto;
+    align-items: start;
+}
+
+.menu-doc {
+    padding: 14px 16px;
+    background-color: var(--kem-te);
+    border: 1px solid var(--vi-nhe);
+    border-radius: 6px;
+}
+
+.menu-doc h2 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    color: var(--xan-chuyen-muc);
+}
+
+.menu-doc ul {
+    margin: 0;
+    padding: 0;
+    list-style-type: none;
+}
+
+.menu-doc li {
+    margin-bottom: 4px;
+}
+
+.menu-doc a {
+    display: block;
+    padding: 5px 8px;
+    color: #1A1A1A;
+    text-decoration: none;
+    border-radius: 4px;
+}
+
+.menu-doc a:hover {
+    background-color: var(--xan-chuyen-muc);
+    color: #FFFFFF;
+}
+
+.chuyen-muc {
+    margin-bottom: 26px;
+}
+
+.nhan-de {
+    margin: 0 0 14px;
+    padding: 8px 12px;
+    font-size: 18px;
+    background-color: var(--xan-chuyen-muc);
+    color: #FFFFFF;
+}
+
+.bai-viet {
+    margin-bottom: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px dashed var(--vi-nhe);
+}
+
+.bai-viet::after {
+    content: "";
+    display: block;
+    clear: both;
+}
+
+.bai-viet img {
+    float: right;
+    width: var(--rong-anh-thu-nho);
+    margin: 0 0 10px 16px;
+    border-radius: 4px;
+}
+
+.tieu-de-bai {
+    margin: 0 0 8px;
+    font-size: 17px;
+    color: var(--xan-tieu-de-bai);
+}
+
+.bai-viet p {
+    margin: 0;
+    line-height: 1.65;
+    text-align: justify;
+}
+
+.ve-dau-trang {
+    margin: 0;
+    text-align: right;
+}
+
+.ve-dau-trang a {
+    color: var(--xan-chuyen-muc);
+}

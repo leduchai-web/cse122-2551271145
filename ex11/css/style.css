@@ -1,0 +1,59 @@
+:root {
+    --toi-nen: #0f172a;
+    --toi-khung: #1e293b;
+    --chu-sang: #e2e8f0;
+    --mo-ta-xam-xanh: #94a3b8;
+    --rong-khung: 1000px;
+    --cao-anh: 170px;
+    --bo-goc-khung: 10px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 32px 16px;
+    background-color: var(--toi-nen);
+    color: var(--chu-sang);
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.thu-vien {
+    width: var(--rong-khung);
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+.thu-vien h1 {
+    margin: 0 0 24px;
+    font-size: 28px;
+    text-align: center;
+}
+
+.luoi-anh {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.luoi-anh figure {
+    margin: 0;
+    background-color: var(--toi-khung);
+    border-radius: var(--bo-goc-khung);
+    overflow: hidden;
+}
+
+figure img {
+    display: block;
+    width: 100%;
+    height: var(--cao-anh);
+    object-fit: cover;
+}
+
+figcaption {
+    padding: 10px 14px;
+    font-size: 14px;
+    color: var(--mo-ta-xam-xanh);
+}

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liên hệ với chúng tôi</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <article class="the-form">
+        <header>
+            <h1>Liên hệ với chúng tôi</h1>
+            <p>Vui lòng điền thông tin bên dưới, chúng tôi sẽ phản hồi trong 24 giờ.</p>
+        </header>
+
+        <form class="form-lien-he" action="#" method="post">
+            <div class="dong-2-cot">
+                <div class="o-nhap">
+                    <label for="ho-ten">Họ và tên</label>
+                    <input type="text" id="ho-ten" name="ho-ten">
+                </div>
+
+                <div class="o-nhap">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email">
+                </div>
+            </div>
+
+            <div class="dong-2-cot">
+                <div class="o-nhap">
+                    <label for="dien-thoai">Số điện thoại</label>
+                    <input type="tel" id="dien-thoai" name="dien-thoai">
+                </div>
+
+                <div class="o-nhap">
+                    <label for="chu-de">Chủ đề</label>
+                    <select id="chu-de" name="chu-de">
+                        <option value="khoa-hoc">Hỏi về khoá học</option>
+                        <option value="ho-tro">Hỗ trợ kỹ thuật</option>
+                        <option value="khac">Khác</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="o-nhap o-day-du">
+                <label for="noi-dung">Nội dung</label>
+                <textarea id="noi-dung" name="noi-dung" rows="4"></textarea>
+            </div>
+
+            <p class="o-khem">
+                <input type="checkbox" id="nhan-email" name="nhan-email">
+                <label for="nhan-email">Tôi đồng ý nhận email phản hồi.</label>
+            </p>
+
+            <div class="o-nut">
+                <button type="submit" class="nut-chinh">Gửi liên hệ</button>
+                <button type="reset" class="nut-phu">Nhập lại</button>
+            </div>
+        </form>
+    </article>
+</body>
+</html>
