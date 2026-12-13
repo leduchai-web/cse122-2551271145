@@ -2,8 +2,10 @@
     --do-chu-dao: #C8102E;
     --hong-nhat: #FBE3E8;
     --mau-trang: #FFFFFF;
-    --rong-khung: 860px;
     --mau-ke-doc: #E5E5E5;
+    --nen-trang: #EDF1F5;
+    --rong-khung: 860px;
+    --rong-anh: 182px;
 }
 
 * {
@@ -13,8 +15,9 @@
 body {
     margin: 0;
     padding: 32px 16px;
-    background-color: #F2F2F2;
-    font-family: "Times New Roman", Georgia, serif;
+    background-color: var(--nen-trang);
+    color: #000000;
+    font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
 }
 
 .khung-km {
@@ -27,7 +30,7 @@ body {
 
 .khung-km header {
     padding: 14px;
-    font-size: 1.35rem;
+    font-size: 22px;
     font-weight: bold;
     text-align: center;
     background-color: var(--do-chu-dao);
@@ -36,7 +39,8 @@ body {
 
 .dai-phu {
     padding: 7px;
-    font-weight: 700;
+    font-size: 16px;
+    font-weight: bold;
     text-align: center;
     background-color: var(--hong-nhat);
     color: var(--do-chu-dao);
@@ -52,7 +56,7 @@ body {
 }
 
 .cot {
-    padding: 18px 20px 24px;
+    padding: 20px 20px 24px;
 }
 
 .cot::after {
@@ -63,21 +67,30 @@ body {
 
 .anh-sp {
     float: right;
+    width: var(--rong-anh);
     margin: 0 0 12px 16px;
 }
 
-.muc,
-.giai {
-    margin: 0 0 14px;
-    line-height: 1.7;
-    text-align: justify;
+.cot h2 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    color: var(--do-chu-dao);
 }
 
-.giai {
-    padding-left: 18px;
+.cot ul {
+    margin: 0 0 16px;
+    padding-left: 20px;
 }
 
-.muc:last-child,
-.giai:last-child {
+.cot li {
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.cot ul:last-child {
     margin-bottom: 0;
+}
+
+.khung-cuoi {
+    padding-top: 22px;
 }
