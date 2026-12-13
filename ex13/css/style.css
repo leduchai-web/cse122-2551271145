@@ -1,0 +1,61 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    font-family: "Times New Roman", serif;
+    background: #EEF1F5;
+    padding: 20px;
+}
+
+/* 1. Khung đồng hồ nền đen */
+.khung-dong-ho {
+    background: #000000;
+    border-radius: 16px;
+    padding: 28px 36px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+.chu-so {
+    height: 84px;
+    width: auto;
+    image-rendering: pixelated;
+}
+
+/* Dấu hai chấm nhấp nháy mỗi giây */
+.hai-cham {
+    height: 84px;
+    width: auto;
+    image-rendering: pixelated;
+    animation: nhap-nhay 1s step-end infinite;
+}
+
+@keyframes nhap-nhay {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0; }
+}
+
+/* 2. Lời chào theo giờ hệ thống */
+.card-loi-chao {
+    background: #FFFFFF;
+    border-radius: 12px;
+    padding: 14px 48px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+.loi-chao {
+    margin: 0;
+    color: #C62828;
+    font-size: 48px;
+    text-align: center;
+}

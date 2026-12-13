@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài 20: Phòng thí nghiệm hiệu ứng ảnh với CSS3 &amp; SVG Filter</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Bộ lọc SVG "sóng" cho hiệu ứng Wave -->
+    <svg width="0" height="0">
+        <filter id="song">
+            <feTurbulence type="fractalNoise" baseFrequency="0.012 0.05" numOctaves="2" seed="3" result="noise">
+                <animate attributeName="baseFrequency" dur="6s" values="0.012 0.05;0.02 0.08;0.012 0.05" repeatCount="indefinite"/>
+            </feTurbulence>
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="22"/>
+        </filter>
+    </svg>
+
+    <div class="khung-anh">
+        <img id="anh" class="hieu-ung-gray" src="images/hoahong.gif" alt="Hoa hồng">
+        <div class="chu-nghe">Special For You</div>
+    </div>
+
+    <div class="thanh-nut" id="thanh-nut">
+        <button type="button" class="chon" data-hieu-ung="gray">Gray</button>
+        <button type="button" data-hieu-ung="xray">Xray</button>
+        <button type="button" data-hieu-ung="invert">Invert</button>
+        <button type="button" data-hieu-ung="fliph">FlipH</button>
+        <button type="button" data-hieu-ung="flipv">FlipV</button>
+        <button type="button" data-hieu-ung="glow">Glow</button>
+        <button type="button" data-hieu-ung="shadow">Shadow</button>
+        <button type="button" data-hieu-ung="bold-shadow">Bold Shadow</button>
+        <button type="button" data-hieu-ung="dropshadow">DropShadow</button>
+        <button type="button" data-hieu-ung="blur">Blur</button>
+        <button type="button" data-hieu-ung="wave">Wave</button>
+        <button type="button" data-hieu-ung="mask">Mask</button>
+        <button type="button" data-hieu-ung="alpha">Alpha</button>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

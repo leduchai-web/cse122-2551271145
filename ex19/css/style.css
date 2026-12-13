@@ -1,0 +1,60 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 28px 32px 40px;
+    background: #FFFFFF;
+    color: #111111;
+    font-family: "Times New Roman", Times, serif;
+}
+
+/* Bố cục 2 cột: ảnh trái 300px – chữ phải */
+.hai-cot {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 32px;
+    align-items: start;
+}
+
+/* Ảnh đồi cát */
+.hai-cot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
+}
+
+/* Tiêu đề vàng đồng có bóng đổ kép */
+h1 {
+    margin: 0 0 20px;
+    color: #C9A227;
+    font-size: 28px;
+    text-shadow: -1px -1px 0 rgba(255, 255, 255, 0.9), 3px 3px 5px rgba(0, 0, 0, 0.25);
+}
+
+/* Khung nội dung viền nét đứt */
+.khung-noi-dung {
+    border: 2px dashed #E07B00;
+    border-radius: 8px;
+    padding: 22px 28px;
+}
+
+.khung-noi-dung p {
+    margin: 0 0 16px;
+    font-size: 19px;
+    line-height: 1.75;
+    text-align: justify;
+}
+
+.khung-noi-dung p:last-child {
+    margin-bottom: 0;
+}
+
+/* Tô nổi bật từ khóa địa danh */
+.tu-khoa {
+    color: #C62828;
+    font-weight: bold;
+}

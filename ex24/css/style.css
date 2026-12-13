@@ -1,0 +1,163 @@
+/* Bài 24 — Bảng giá dịch vụ 3 gói chuyên nghiệp (Pricing Table) */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    background: #eef2ff;
+    color: #0f172a;
+    padding: 48px 24px 72px;
+}
+
+/* ===== Đầu trang ===== */
+.dau-trang {
+    text-align: center;
+    margin-bottom: 48px;
+}
+
+.dau-trang h1 {
+    font-size: 40px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 12px;
+}
+
+.mo-dau {
+    font-size: 18px;
+    color: #64748b;
+}
+
+/* ===== Lưới 3 gói ===== */
+.bang-gia {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    align-items: stretch;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ===== Thẻ gói (Flexbox dọc) ===== */
+.plan {
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border: 2px solid transparent;
+    border-radius: 16px;
+    padding: 32px 28px;
+    text-align: center;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.plan:hover {
+    transform: translateY(-6px);
+}
+
+/* Gói Pro nổi bật ở giữa */
+.plan.hot {
+    border: 2px solid #4f46e5;
+    transform: translateY(-10px);
+    box-shadow: 0 16px 34px rgba(79, 70, 229, 0.22);
+}
+
+.plan.hot:hover {
+    transform: translateY(-14px);
+}
+
+/* ===== Nhãn gói ===== */
+.huy-hieu {
+    align-self: center;
+    background: #e0e7ff;
+    color: #4338ca;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 6px 16px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+}
+
+.ten-goi {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 14px;
+}
+
+/* ===== Giá ===== */
+.gia {
+    margin-bottom: 24px;
+}
+
+.cong-so {
+    font-size: 46px;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+.don-vi {
+    font-size: 17px;
+    font-weight: 600;
+    color: #64748b;
+    margin-left: 4px;
+}
+
+/* ===== Danh sách quyền lợi ===== */
+.quyen-loi {
+    list-style: none;
+    flex: 1;
+    margin-bottom: 26px;
+}
+
+.quyen-loi li {
+    font-size: 17px;
+    color: #334155;
+    padding: 8px 0;
+}
+
+/* ===== Nút ===== */
+.nut {
+    display: block;
+    background: #f1f5f9;
+    color: #1e293b;
+    font-size: 17px;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 15px 0;
+    border-radius: 10px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.nut:hover {
+    background: #e2e8f0;
+}
+
+.nut-chinh {
+    background: #4f46e5;
+    color: #ffffff;
+}
+
+.nut-chinh:hover {
+    background: #4338ca;
+}
+
+/* ===== Màn hình hẹp ===== */
+@media (max-width: 768px) {
+    .bang-gia {
+        grid-template-columns: 1fr;
+    }
+
+    .plan.hot {
+        transform: none;
+    }
+
+    .plan.hot:hover {
+        transform: translateY(-6px);
+    }
+}
