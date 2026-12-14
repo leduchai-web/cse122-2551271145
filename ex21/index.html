@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Bài 21 CSE122: Bố cục cổng thông tin 4 vùng (banner, menu dọc, nội dung, quảng cáo) bằng CSS Grid Areas thay thế <frameset>.">
     <title>Bài 21: Bố cục cổng thông tin 4 vùng với CSS Grid Areas</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
@@ -10,12 +11,12 @@
     <div class="cay-luoi">
         <!-- Vùng 1: Banner -->
         <header class="banner">
-            <img class="logo" src="images/logo-tt.gif" alt="Logo">
+            <img class="logo" src="images/logo-tt.gif" alt="Logo Trung tâm Tin học ĐH KHTN" width="146" height="145">
             <h1>Hệ thống bài tập Lập trình Web</h1>
         </header>
 
         <!-- Vùng 2: Menu dọc -->
-        <nav class="menu">
+        <nav class="menu" aria-label="Menu bài tập">
             <a href="#">Ngôn ngữ HTML</a>
             <a href="#">Ngôn ngữ JavaScript</a>
             <a href="#">Các đối tượng trong JavaScript</a>
@@ -26,23 +27,23 @@
         <main class="main">
             <h2>Bài tập HTML cơ bản</h2>
 
-            <ul class="dan-y">
+            <ul class="dan-y" aria-label="Đề bài gợi ý">
                 <li>Đảo chuỗi</li>
                 <li>Phân tích chuỗi</li>
                 <li>Tìm và thay thế</li>
             </ul>
 
-            <div class="the-bai">
+            <section class="the-bai" aria-label="Đề bài">
                 <p>Thiết kế trang web có nội dung như sau:</p>
                 <p class="trung-tam">Trung Tâm Tin học – ĐH KHTN<br>
                     Chào mừng các bạn đến với ngôn ngữ HTML</p>
-            </div>
+            </section>
         </main>
 
         <!-- Vùng 4: Quảng cáo -->
-        <aside class="qc">
-            <img src="images/qcao01.gif" alt="Quảng cáo 1">
-            <img src="images/qcao02.gif" alt="Quảng cáo 2">
+        <aside class="qc" aria-label="Quảng cáo">
+            <img src="images/qcao01.gif" alt="Banner quảng cáo của Trung tâm Tin học" width="130" height="180" loading="lazy" decoding="async">
+            <img src="images/qcao02.gif" alt="Banner quảng cáo thứ hai của Trung tâm Tin học" width="136" height="210" loading="lazy" decoding="async">
         </aside>
     </div>
 </body>

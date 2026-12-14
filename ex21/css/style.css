@@ -1,5 +1,17 @@
 /* Bài 21 — Bố cục cổng thông tin 4 vùng với CSS Grid Areas */
 
+:root {
+    --brand-red: #C62828;
+    --brand-red-dark: #8E0000;
+    --hint-yellow: #FFE082;
+    --card-border: #e5e6e8;
+    --page-bg: #ffffff;
+    --text-main: #111111;
+    --text-white: #ffffff;
+    --menu-width: 200px;
+    --qc-width: 160px;
+}
+
 * {
     box-sizing: border-box;
 }
@@ -7,28 +19,28 @@
 body {
     margin: 0;
     font-family: Arial, "Helvetica Neue", sans-serif;
-    color: #111111;
-    background: #ffffff;
+    color: var(--text-main);
+    background: var(--page-bg);
 }
 
 /* Bản đồ vùng CSS Grid thay thẻ <frameset> */
 .cay-luoi {
     display: grid;
-    grid-template-columns: 200px 1fr 160px;
+    grid-template-columns: var(--menu-width) 1fr var(--qc-width);
     grid-template-areas:
         "banner banner banner"
         "menu   main   qc";
     min-height: 100vh;
 }
 
-/* Vùng 1: Banner — nền đỏ #C62828 (giữ Nen_banner.jpg trong images/ theo tài nguyên đề bài) */
+/* Vùng 1: Banner — nền đỏ trơn #C62828 (theo mockup đề bài, không dùng ảnh nền) */
 .banner {
     grid-area: banner;
     display: flex;
     align-items: center;
     gap: 18px;
     padding: 16px 24px;
-    background-color: #C62828;
+    background-color: var(--brand-red);
 }
 
 .banner .logo {
@@ -38,7 +50,7 @@ body {
 
 .banner h1 {
     margin: 0;
-    color: #ffffff;
+    color: var(--text-white);
     font-size: 30px;
     text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4);
 }
@@ -46,20 +58,34 @@ body {
 /* Vùng 2: Menu dọc bên trái — chuyển sắc #C62828 → #8E0000 */
 .menu {
     grid-area: menu;
-    background: linear-gradient(#C62828, #8E0000);
+    background: linear-gradient(var(--brand-red), var(--brand-red-dark));
 }
 
 .menu a {
     display: block;
     padding: 15px 16px;
-    color: #ffffff;
+    color: var(--text-white);
     font-size: 16px;
     text-decoration: none;
     border-bottom: 1px solid rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+    transition: background 0.2s ease, padding-left 0.2s ease;
 }
 
 .menu a:hover {
     background: rgba(255, 255, 255, 0.12);
+    padding-left: 22px;
+}
+
+.menu a:focus-visible {
+    outline: 2px solid var(--text-white);
+    outline-offset: -2px;
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.menu a[aria-current="page"] {
+    background: var(--brand-red-dark);
+    font-weight: bold;
 }
 
 /* Vùng 3: Nội dung chính */
@@ -70,14 +96,14 @@ body {
 
 .main h2 {
     margin: 0 0 18px;
-    color: #C62828;
+    color: var(--brand-red);
     font-size: 28px;
 }
 
 .dan-y {
     margin: 0 0 22px;
     padding: 14px 22px;
-    background: #FFE188;
+    background: var(--hint-yellow);
     border-radius: 8px;
     list-style: none;
 }
@@ -93,7 +119,7 @@ body {
 }
 
 .the-bai {
-    border: 1px solid #e5e6e8;
+    border: 1px solid var(--card-border);
     border-radius: 8px;
     padding: 24px 28px;
 }
@@ -119,6 +145,7 @@ body {
     width: 100%;
     height: auto;
     margin-bottom: 14px;
+    border-radius: 6px;
 }
 
 /* Mobile: gộp về 1 cột */
@@ -130,5 +157,33 @@ body {
             "menu"
             "main"
             "qc";
+    }
+
+    .banner h1 {
+        font-size: 22px;
+    }
+
+    .main {
+        padding: 18px 16px 32px;
+    }
+
+    .qc {
+        display: flex;
+        gap: 12px;
+    }
+
+    .qc img {
+        width: auto;
+        margin-bottom: 0;
+    }
+}
+
+/* Chế độ tối */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --page-bg: #171314;
+        --text-main: #eceae6;
+        --card-border: #3a3233;
+        --hint-yellow: #4a3b17;
     }
 }
