@@ -196,11 +196,8 @@
         elKetQua.textContent = "0";
     }
 
-    // Lắng nghe sự kiện bấm phím trên lưới
-    banPhim.addEventListener("click", function (event) {
-        const nut = event.target.closest("button.nut");
-        if (!nut) { return; }
-        const key = nut.getAttribute("data-key");
+    // ===== Xử lý một phím bấm (dùng chung cho chuột và bàn phím) =====
+    const xuLyPhim = (key) => {
         if (/^[0-9]$/.test(key)) {
             themSo(key);
         } else if (key === ".") {
@@ -216,5 +213,41 @@
         } else {
             themToanTu(key);
         }
+    };
+
+    // Lắng nghe sự kiện bấm phím trên lưới (event delegation)
+    banPhim.addEventListener("click", (event) => {
+        const nut = event.target.closest("button.nut");
+        if (!nut) { return; }
+        xuLyPhim(nut.getAttribute("data-key"));
+    });
+
+    // Hỗ trợ bàn phím vật lý: 0-9 . + - * / % ( ) Enter = =, Escape/Xóa = C
+    document.addEventListener("keydown", (event) => {
+        const keyMap = {
+            "*": "×",
+            "x": "×",
+            "X": "×",
+            "/": "÷",
+            "-": "−",
+            "Enter": "=",
+            "=": "=",
+            "%": "%",
+            ".": ".",
+            "(": "()",
+            ")": "()",
+            "Escape": "C",
+            "Delete": "C",
+            "Backspace": "C",
+        };
+        let key = null;
+        if (/^[0-9]$/.test(event.key)) {
+            key = event.key;
+        } else if (keyMap[event.key] !== undefined) {
+            key = keyMap[event.key];
+        }
+        if (key === null) { return; }
+        event.preventDefault();
+        xuLyPhim(key);
     });
 })();

@@ -1,3 +1,15 @@
+:root {
+    --page-bg: #0b1220;
+    --shell-bg: #111827;
+    --screen-bg: #022c22;
+    --screen-text: #4ade80;
+    --key-number: #25313f;
+    --key-operator: #0d6efd;
+    --key-clear: #dc2626;
+    --key-equals: #16a34a;
+    --key-text: #FFFFFF;
+}
+
 * {
     box-sizing: border-box;
 }
@@ -8,7 +20,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #0b1220;
+    background: var(--page-bg);
     font-family: Arial, "Helvetica Neue", sans-serif;
     padding: 20px;
 }
@@ -16,7 +28,7 @@ body {
 /* 1. Vỏ máy tính */
 .maytinh {
     width: 320px;
-    background: #111827;
+    background: var(--shell-bg);
     border-radius: 16px;
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
     overflow: hidden;
@@ -24,8 +36,8 @@ body {
 
 /* 2. Màn hình */
 .man-hinh {
-    background: #022c22;
-    color: #4ade80;
+    background: var(--screen-bg);
+    color: var(--screen-text);
     font-family: "Courier New", monospace;
     text-align: right;
     padding: 14px 16px;
@@ -54,7 +66,7 @@ body {
     height: 52px;
     border: none;
     border-radius: 10px;
-    color: #FFFFFF;
+    color: var(--key-text);
     font-size: 18px;
     cursor: pointer;
 }
@@ -63,9 +75,19 @@ body {
     filter: brightness(1.2);
 }
 
+.nut:active {
+    transform: scale(0.95);
+    filter: brightness(0.9);
+}
+
+.nut:focus-visible {
+    outline: 2px solid var(--screen-text);
+    outline-offset: 2px;
+}
+
 /* Nút số 0–9, dấu chấm: nền xám xanh */
 .nut-so {
-    background: #25313f;
+    background: var(--key-number);
 }
 
 /* Nút 0 kéo dài 2 cột */
@@ -75,15 +97,31 @@ body {
 
 /* Nút phép tính: nền xanh dương */
 .nut-toan-tu {
-    background: #0d6efd;
+    background: var(--key-operator);
 }
 
 /* Nút C xóa màn hình: nền đỏ */
 .nut-xoa {
-    background: #dc2626;
+    background: var(--key-clear);
 }
 
 /* Nút = tính kết quả: nền xanh lá */
 .nut-bang {
-    background: #16a34a;
+    background: var(--key-equals);
+}
+
+/* Responsive cho màn hình rất nhỏ */
+@media (max-width: 360px) {
+    .maytinh {
+        width: 100%;
+    }
+
+    .nut {
+        height: 46px;
+        font-size: 16px;
+    }
+
+    .ket-qua {
+        font-size: 28px;
+    }
 }

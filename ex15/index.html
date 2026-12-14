@@ -3,45 +3,45 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Bài 15 CSE122: Ứng dụng Máy tính bỏ túi đơn giản — bàn phím lưới 4×5, parser tự viết không dùng eval, hỗ trợ bàn phím vật lý.">
     <title>Bài 15: Ứng dụng Máy tính bỏ túi đơn giản (Calculator)</title>
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
 </head>
 <body>
-    <div class="maytinh">
+    <main class="maytinh" aria-label="Máy tính bỏ túi">
         <!-- 1. Màn hình: biểu thức ở trên, kết quả cỡ lớn ở dưới -->
         <div class="man-hinh">
             <div class="phep-tinh" id="phep-tinh">&nbsp;</div>
-            <div class="ket-qua" id="ket-qua">0</div>
+            <div class="ket-qua" id="ket-qua" role="status" aria-live="polite">0</div>
         </div>
 
         <!-- 2. Bàn phím lưới 4 cột × 5 hàng -->
         <div class="ban-phim" id="ban-phim">
-            <button class="nut nut-xoa" data-key="C">C</button>
-            <button class="nut nut-toan-tu" data-key="()">( )</button>
-            <button class="nut nut-toan-tu" data-key="%">%</button>
-            <button class="nut nut-toan-tu" data-key="÷">÷</button>
+            <button class="nut nut-xoa" data-key="C" aria-label="Xóa toàn bộ">C</button>
+            <button class="nut nut-toan-tu" data-key="()" aria-label="Dấu ngoặc đơn">( )</button>
+            <button class="nut nut-toan-tu" data-key="%" aria-label="Phần trăm">%</button>
+            <button class="nut nut-toan-tu" data-key="÷" aria-label="Chia">÷</button>
 
             <button class="nut nut-so" data-key="7">7</button>
             <button class="nut nut-so" data-key="8">8</button>
             <button class="nut nut-so" data-key="9">9</button>
-            <button class="nut nut-toan-tu" data-key="×">×</button>
+            <button class="nut nut-toan-tu" data-key="×" aria-label="Nhân">×</button>
 
             <button class="nut nut-so" data-key="4">4</button>
             <button class="nut nut-so" data-key="5">5</button>
             <button class="nut nut-so" data-key="6">6</button>
-            <button class="nut nut-toan-tu" data-key="−">−</button>
+            <button class="nut nut-toan-tu" data-key="−" aria-label="Trừ">−</button>
 
             <button class="nut nut-so" data-key="1">1</button>
             <button class="nut nut-so" data-key="2">2</button>
             <button class="nut nut-so" data-key="3">3</button>
-            <button class="nut nut-toan-tu" data-key="+">+</button>
+            <button class="nut nut-toan-tu" data-key="+" aria-label="Cộng">+</button>
 
             <button class="nut nut-so nut-khong" data-key="0">0</button>
-            <button class="nut nut-so" data-key=".">.</button>
-            <button class="nut nut-bang" data-key="=">=</button>
+            <button class="nut nut-so" data-key="." aria-label="Dấu chấm thập phân">.</button>
+            <button class="nut nut-bang" data-key="=" aria-label="Tính kết quả">=</button>
         </div>
-    </div>
-
-    <script src="js/script.js"></script>
+    </main>
 </body>
 </html>
