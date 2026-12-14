@@ -59,5 +59,26 @@ body {
     width: var(--rong-duong-ke);
     margin: 20px auto;
     border: none;
-    border-top: 1px solid var(--mau-chu-xanh);
+    height: 1px;
+    background-color: var(--mau-chu-xanh);
+}
+
+/* Responsive: khung thơ tự co trên màn hình nhỏ */
+@media (max-width: 680px) {
+    .khung-tho {
+        width: 100%;
+        max-width: var(--rong-khung);
+        padding: 16px;
+    }
+}
+
+/* Dark mode: đổi nền khung và viền, chữ vẫn đọc được */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --mau-nen-khung: #2b2b2b;
+        --mau-vi-khung: #666666;
+        --mau-chu-xanh: #7d9bff;
+        --mau-chu-do: #ff6b6b;
+        --mau-nen-bang: #4a3b45;
+    }
 }
