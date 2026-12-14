@@ -5,25 +5,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bài 13: Đồng hồ số điện tử thời gian thực (setInterval)</title>
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
 </head>
 <body>
-    <!-- 1. Khung đồng hồ nền đen: 6 chữ số + 2 dấu hai chấm nhấp nháy -->
-    <div class="khung-dong-ho">
-        <img class="chu-so" id="gio-chuc" src="images/00.gif" alt="chuc gio">
-        <img class="chu-so" id="gio-dv" src="images/00.gif" alt="don vi gio">
-        <img class="hai-cham" src="images/haicham.gif" alt="dau hai cham">
-        <img class="chu-so" id="phut-chuc" src="images/00.gif" alt="chuc phut">
-        <img class="chu-so" id="phut-dv" src="images/00.gif" alt="don vi phut">
-        <img class="hai-cham" src="images/haicham.gif" alt="dau hai cham">
-        <img class="chu-so" id="giay-chuc" src="images/00.gif" alt="chuc giay">
-        <img class="chu-so" id="giay-dv" src="images/00.gif" alt="don vi giay">
-    </div>
+    <main class="noi-dung">
+        <!-- 1. Khung đồng hồ nền đen: 6 chữ số + 2 dấu hai chấm nhấp nháy -->
+        <section class="kho-dong-ho" aria-label="Đồng hồ điện tử">
+            <div class="khung-dong-ho">
+                <img class="chu-so" id="gio-chuc" src="images/00.gif" alt="Hàng chục giờ" width="16" height="21">
+                <img class="chu-so" id="gio-dv" src="images/00.gif" alt="Hàng đơn vị giờ" width="16" height="21">
+                <img class="hai-cham" src="images/haicham.gif" alt="Dấu hai chấm giữa giờ và phút" width="16" height="21">
+                <img class="chu-so" id="phut-chuc" src="images/00.gif" alt="Hàng chục phút" width="16" height="21">
+                <img class="chu-so" id="phut-dv" src="images/00.gif" alt="Hàng đơn vị phút" width="16" height="21">
+                <img class="hai-cham" src="images/haicham.gif" alt="Dấu hai chấm giữa phút và giây" width="16" height="21">
+                <img class="chu-so" id="giay-chuc" src="images/00.gif" alt="Hàng chục giây" width="16" height="21">
+                <img class="chu-so" id="giay-dv" src="images/00.gif" alt="Hàng đơn vị giây" width="16" height="21">
+            </div>
+        </section>
 
-    <!-- 2. Lời chào theo giờ hệ thống -->
-    <div class="card-loi-chao">
-        <p class="loi-chao" id="loi-chao">Chào buổi sáng</p>
-    </div>
-
-    <script src="js/script.js"></script>
+        <!-- 2. Lời chào theo giờ hệ thống -->
+        <section class="kho-loi-chao" aria-label="Lời chào theo thời điểm trong ngày">
+            <div class="card-loi-chao">
+                <p class="loi-chao" id="loi-chao">Chào buổi sáng!</p>
+            </div>
+        </section>
+    </main>
 </body>
 </html>
