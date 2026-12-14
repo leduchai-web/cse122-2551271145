@@ -1,5 +1,15 @@
 /* Bài 23 — Thư viện ảnh nghệ thuật với hiệu ứng Hover Zoom */
 
+:root {
+    --page-bg: #f7faff;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --overlay-text: #ffffff;
+    --grid-max-width: 1280px;
+    --image-height: 180px;
+    --card-radius: 12px;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -8,8 +18,8 @@
 
 body {
     font-family: "Segoe UI", Roboto, Arial, sans-serif;
-    background: #f7faff;
-    color: #0f172a;
+    background: var(--page-bg);
+    color: var(--text-main);
     padding: 32px 20px 48px;
 }
 
@@ -22,13 +32,13 @@ body {
 .dau-trang h1 {
     font-size: 34px;
     font-weight: 700;
-    color: #0f172a;
+    color: var(--text-main);
     margin-bottom: 10px;
 }
 
 .mo-dau {
     font-size: 17px;
-    color: #64748b;
+    color: var(--text-muted);
 }
 
 /* ===== Lưới ảnh 3 cột ===== */
@@ -36,28 +46,35 @@ body {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 20px;
-    max-width: 1280px;
+    max-width: var(--grid-max-width);
     margin: 0 auto;
 }
 
 /* ===== Ô ảnh ===== */
 .o-anh {
     position: relative;
-    border-radius: 12px;
+    border-radius: var(--card-radius);
     overflow: hidden;
     box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+}
+
+.o-anh:focus-visible {
+    outline: 3px solid var(--text-muted);
+    outline-offset: 2px;
 }
 
 .o-anh img {
     display: block;
     width: 100%;
-    height: 180px;
+    height: var(--image-height);
     object-fit: cover;
     transition: transform 0.4s ease;
 }
 
-/* Phóng to mượt khi rê chuột */
-.o-anh:hover img {
+/* Phóng to mượt khi rê chuột hoặc bàn phím focus */
+.o-anh:hover img,
+.o-anh:focus img,
+.o-anh:focus-within img {
     transform: scale(1.12);
 }
 
@@ -70,6 +87,47 @@ body {
     padding: 28px 16px 12px;
     font-size: 17px;
     font-weight: 600;
-    color: #ffffff;
+    color: var(--overlay-text);
     background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+    transform: translateY(30%);
+    opacity: 0.75;
+    transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.o-anh:hover .lop-phu,
+.o-anh:focus .lop-phu,
+.o-anh:focus-within .lop-phu {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .luoi-anh {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 560px) {
+    body {
+        padding: 20px 12px 32px;
+    }
+
+    .dau-trang h1 {
+        font-size: 26px;
+    }
+
+    .luoi-anh {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+}
+
+/* Chế độ tối */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --page-bg: #0b1220;
+        --text-main: #e2e8f0;
+        --text-muted: #94a3b8;
+    }
 }

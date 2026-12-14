@@ -3,38 +3,39 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Bài 23 CSE122: Thư viện ảnh 6 địa danh Việt Nam với hiệu ứng hover zoom (transform scale) và lớp phủ chú thích gradient bằng CSS.">
     <title>Thư viện ảnh — Hiệu ứng Hover</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     <header class="dau-trang">
         <h1>Thư viện ảnh — Hiệu ứng Hover</h1>
-        <p class="mo-dau">Rê chuột lên ảnh để thấy hiệu ứng phóng to (zoom) và lớp phủ chú thích.</p>
+        <p class="mo-dau">Rê chuột (hoặc Tab bàn phím) lên ảnh để thấy hiệu ứng phóng to (zoom) và lớp phủ chú thích.</p>
     </header>
 
-    <main class="luoi-anh">
-        <figure class="o-anh">
-            <img src="images/1-vinh-ha-long.jpg" alt="Vịnh Hạ Long">
+    <main class="luoi-anh" aria-label="Thư viện ảnh 6 địa danh Việt Nam">
+        <figure class="o-anh" tabindex="0">
+            <img src="images/1-vinh-ha-long.jpg" alt="Vịnh Hạ Long — di sản thiên nhiên thế giới" width="1280" height="855" loading="lazy" decoding="async">
             <figcaption class="lop-phu">Vịnh Hạ Long</figcaption>
         </figure>
-        <figure class="o-anh">
-            <img src="images/2-son-doong.jpg" alt="Hang Sơn Đoòng">
+        <figure class="o-anh" tabindex="0">
+            <img src="images/2-son-doong.jpg" alt="Hang Sơn Đoòng — hang động lớn nhất thế giới" width="768" height="1024" loading="lazy" decoding="async">
             <figcaption class="lop-phu">Hang Sơn Đoòng</figcaption>
         </figure>
-        <figure class="o-anh">
-            <img src="images/3-ban-gioc.jpg" alt="Thác Bản Giốc">
+        <figure class="o-anh" tabindex="0">
+            <img src="images/3-ban-gioc.jpg" alt="Thác Bản Giốc — thác nước biên giới Cao Bằng" width="1280" height="960" loading="lazy" decoding="async">
             <figcaption class="lop-phu">Thác Bản Giốc</figcaption>
         </figure>
-        <figure class="o-anh">
-            <img src="images/4-fansipan.jpg" alt="Fansipan">
+        <figure class="o-anh" tabindex="0">
+            <img src="images/4-fansipan.jpg" alt="Fansipan — nóc nhà Đông Dương" width="1280" height="854" loading="lazy" decoding="async">
             <figcaption class="lop-phu">Fansipan</figcaption>
         </figure>
-        <figure class="o-anh">
-            <img src="images/5-cuu-long.jpg" alt="Đồng bằng sông Cửu Long">
+        <figure class="o-anh" tabindex="0">
+            <img src="images/5-cuu-long.jpg" alt="Đồng bằng sông Cửu Long từ trên cao" width="1280" height="853" loading="lazy" decoding="async">
             <figcaption class="lop-phu">Đồng bằng sông Cửu Long</figcaption>
         </figure>
-        <figure class="o-anh">
-            <img src="images/6-phong-nha.jpg" alt="Động Phong Nha">
+        <figure class="o-anh" tabindex="0">
+            <img src="images/6-phong-nha.jpg" alt="Động Phong Nha — sông hang ngầm ở Quảng Bình" width="1280" height="763" loading="lazy" decoding="async">
             <figcaption class="lop-phu">Động Phong Nha</figcaption>
         </figure>
     </main>
