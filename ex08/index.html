@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Bài 08 CSE122: Cổng thông tin chuyên mục Ai? Cái gì? Ở đâu? — menu dọc, bố cục 2 cột, neo trang.">
     <title>Ai? Cái gì? Ở đâu?</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
@@ -12,10 +13,12 @@
     </header>
 
     <div class="bo-cuc">
-        <nav class="menu-doc">
+        <a class="bo-qua" href="#noi-dung">Bỏ qua điều hướng</a>
+
+        <nav class="menu-doc" aria-label="Menu chính">
             <h2>Chuyên mục</h2>
             <ul>
-                <li><a href="#tinh-yeu">Tình yêu và gia đình</a></li>
+                <li><a href="#tinh-yeu" aria-current="page">Tình yêu và gia đình</a></li>
                 <li><a href="#suc-khoe">Sức khỏe</a></li>
                 <li><a href="#du-lich">Du lịch</a></li>
                 <li><a href="#am-thuc">Ẩm thực</a></li>
@@ -23,12 +26,12 @@
             </ul>
         </nav>
 
-        <main class="noi-dung">
+        <main class="noi-dung" id="noi-dung">
             <section class="chuyen-muc" id="tinh-yeu">
                 <h2 class="nhan-de">Tình yêu và gia đình</h2>
 
                 <article class="bai-viet">
-                    <img src="images/tra-cau.jpg" alt="Trầu cau">
+                    <img src="images/tra-cau.jpg" alt="Trầu cau" width="90" height="90">
                     <h3 class="tieu-de-bai">Trầu cau</h3>
                     <p>
                         Tục ăn trầu cau từ lâu đã là nét văn hóa của người Việt. Miếng trầu là đầu
@@ -38,7 +41,7 @@
                 </article>
 
                 <article class="bai-viet">
-                    <img src="images/com-trua.jpg" alt="Bữa cơm hàng ngày">
+                    <img src="images/com-trua.jpg" alt="Bữa cơm hàng ngày" width="90" height="90">
                     <h3 class="tieu-de-bai">Xây dựng hạnh phúc gia đình qua những bữa cơm hàng ngày</h3>
                     <p>
                         Bữa cơm tối là lúc cả nhà quây quần sau một ngày dài. Dành chút thời gian
@@ -53,7 +56,7 @@
                 <h2 class="nhan-de">Sức khỏe</h2>
 
                 <article class="bai-viet">
-                    <img src="images/suc-khoe-03.jpg" alt="Rau xanh và cà chua">
+                    <img src="images/suc-khoe-03.jpg" alt="Rau xanh và cà chua" width="90" height="77">
                     <h3 class="tieu-de-bai">10 lời khuyên trong dinh dưỡng</h3>
                     <p>
                         Ăn đa dạng thực phẩm, đủ rau xanh và trái cây, giảm mặn – ngọt – béo, uống
@@ -63,7 +66,7 @@
                 </article>
 
                 <article class="bai-viet">
-                    <img src="images/no-smoke.jpg" alt="Cấm thuốc lá">
+                    <img src="images/no-smoke.jpg" alt="Cấm thuốc lá" width="90" height="90">
                     <h3 class="tieu-de-bai">Làm sao để bỏ thuốc lá?</h3>
                     <p>
                         Bỏ thuốc lá sẽ dễ hơn nếu bạn chọn một ngày bắt đầu rõ ràng, loại bỏ bật lửa
@@ -77,6 +80,32 @@
             <section class="chuyen-muc" id="du-lich">
                 <h2 class="nhan-de">Du lịch</h2>
 
+                <article class="bai-viet">
+                    <h3 class="tieu-de-bai">Ba mùa biển gọi ở Quy Nhơn</h3>
+                    <p>
+                        Kỳ Co, Eo Gió và làng chài Hải Giang là bộ ba điểm đến khiến Quy Nhơn được
+                        gọi tên nhiều nhất mùa hè. Biển xanh, gió lộng và hải sản rẻ — chuyến đi hai
+                        đêm một cuối tuần là vừa vặn cho một kỳ nghỉ ngắn ngày.
+                    </p>
+                </article>
+
+                <article class="bai-viet">
+                    <h3 class="tieu-de-bai">Mùa tam giác mạch Hà Giang</h3>
+                    <p>
+                        Từ tháng Mười, cao nguyên đá Đồng Văn khoác áo hồng tím của hoa tam giác mạch.
+                        Cung đường Mã Pí Lèng, dốc Thẩm Mã và phố cổ Đồng Văn là những điểm dừng chân
+                        không thể bỏ lỡ.
+                    </p>
+                </article>
+
+                <article class="bai-viet">
+                    <h3 class="tieu-de-bai">Một ngày theo chân người miền Tây</h3>
+                    <p>
+                        Chợ nổi Cái Răng lúc tờ mờ sáng, vườn trái cây trưa hè và đờn ca tài tử buổi
+                        chiều — tour đường sông giúp du khách cảm trọn nhịp sống sông nước Nam Bộ.
+                    </p>
+                </article>
+
                 <p class="ve-dau-trang"><a href="#top">Về đầu trang</a></p>
             </section>
 
@@ -84,7 +113,7 @@
                 <h2 class="nhan-de">Ẩm thực</h2>
 
                 <article class="bai-viet">
-                    <img src="images/am-thuc.jpg" alt="Mẹt món ăn dân dã">
+                    <img src="images/am-thuc.jpg" alt="Mẹt món ăn dân dã" width="120" height="120">
                     <h3 class="tieu-de-bai">Các món ăn dân dã</h3>
                     <p>
                         Từ bát canh rau muống, đĩa cà pháo đến mẹt rau thơm dân dã, những món ăn
@@ -99,7 +128,7 @@
                 <h2 class="nhan-de">Âm nhạc</h2>
 
                 <article class="bai-viet">
-                    <img src="images/nhac-thieu-nhi.jpg" alt="Nhạc thiếu nhi">
+                    <img src="images/nhac-thieu-nhi.jpg" alt="Nhạc thiếu nhi" width="118" height="63">
                     <h3 class="tieu-de-bai">Nhạc thiếu nhi</h3>
                     <p>
                         Những giai điệu trong sáng cùng ca từ gần gũi giúp trẻ vừa vui hát vừa học
@@ -108,7 +137,7 @@
                 </article>
 
                 <article class="bai-viet">
-                    <img src="images/nhac-dan-ca.jpg" alt="Dân ca">
+                    <img src="images/nhac-dan-ca.jpg" alt="Dân ca" width="82" height="82">
                     <h3 class="tieu-de-bai">Dân ca</h3>
                     <p>
                         Quan họ Bắc Ninh, hò Huế hay điệu lý Nam Bộ là tiếng hát của người lao động,
@@ -120,5 +149,9 @@
             </section>
         </main>
     </div>
+
+    <footer class="chan-trang">
+        Lê Đức Hải — MSSV 2551271145 — CSE122 — năm học 2025-2026
+    </footer>
 </body>
 </html>
