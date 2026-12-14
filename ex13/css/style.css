@@ -1,3 +1,12 @@
+/* Bài 13: Đồng hồ số điện tử thời gian thực (setInterval) */
+
+:root {
+    --nen-trang: #eef1f5;
+    --nen-dong-ho: #000000;
+    --nen-loi-chao: #ffffff;
+    --mau-loi-chao: #c62828;
+}
+
 * {
     box-sizing: border-box;
 }
@@ -6,18 +15,24 @@ body {
     margin: 0;
     min-height: 100vh;
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 28px;
-    font-family: "Times New Roman", serif;
-    background: #EEF1F5;
+    /* Phong cách đồng hồ điện tử: font monospace */
+    font-family: "Consolas", "Courier New", monospace;
+    background: var(--nen-trang);
     padding: 20px;
+}
+
+.noi-dung {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
 }
 
 /* 1. Khung đồng hồ nền đen */
 .khung-dong-ho {
-    background: #000000;
+    background: var(--nen-dong-ho);
     border-radius: 16px;
     padding: 28px 36px;
     display: flex;
@@ -32,7 +47,7 @@ body {
     image-rendering: pixelated;
 }
 
-/* Dấu hai chấm nhấp nháy mỗi giây */
+/* Dấu hai chấm nhấp nháy mỗi giây (được khởi động lại đúng mốc giây trong JS) */
 .hai-cham {
     height: 84px;
     width: auto;
@@ -47,7 +62,7 @@ body {
 
 /* 2. Lời chào theo giờ hệ thống */
 .card-loi-chao {
-    background: #FFFFFF;
+    background: var(--nen-loi-chao);
     border-radius: 12px;
     padding: 14px 48px;
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
@@ -55,7 +70,24 @@ body {
 
 .loi-chao {
     margin: 0;
-    color: #C62828;
+    color: var(--mau-loi-chao);
     font-size: 48px;
     text-align: center;
+}
+
+/* Responsive cho màn hình nhỏ */
+@media (max-width: 700px) {
+    .chu-so,
+    .hai-cham {
+        height: 48px;
+    }
+
+    .khung-dong-ho {
+        padding: 16px 18px;
+        gap: 6px;
+    }
+
+    .loi-chao {
+        font-size: 32px;
+    }
 }
