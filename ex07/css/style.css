@@ -30,15 +30,20 @@ body {
 
 .khung-km header {
     padding: 14px;
+    background-color: var(--do-chu-dao);
+}
+
+.khung-km header h1 {
+    margin: 0;
     font-size: 22px;
     font-weight: bold;
     text-align: center;
-    background-color: var(--do-chu-dao);
     color: var(--mau-trang);
 }
 
 .dai-phu {
-    padding: 7px;
+    margin: 0;
+    padding: 9px;
     font-size: 16px;
     font-weight: bold;
     text-align: center;
@@ -68,6 +73,8 @@ body {
 .anh-sp {
     float: right;
     width: var(--rong-anh);
+    max-width: 45%;
+    height: auto;
     margin: 0 0 12px 16px;
 }
 
@@ -93,4 +100,44 @@ body {
 
 .khung-cuoi {
     padding-top: 22px;
+}
+
+/* Responsive: một cột trên màn hình nhỏ */
+@media (max-width: 700px) {
+    .than-bai {
+        grid-template-columns: 1fr;
+    }
+
+    .ke-doc {
+        display: none;
+    }
+
+    .cot-phai {
+        border-top: 1px solid var(--mau-ke-doc);
+    }
+
+    .anh-sp {
+        float: none;
+        display: block;
+        margin: 0 auto 12px;
+        max-width: 60%;
+        height: auto;
+    }
+}
+
+/* Dark mode: nền trang tối, thẻ trắng chuyển xám đậm */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --nen-trang: #17191C;
+        --hong-nhat: #3A2A2F;
+        --mau-ke-doc: #3A3D42;
+    }
+
+    body {
+        color: #E8E8E8;
+    }
+
+    .khung-km {
+        background-color: #24262B;
+    }
 }
