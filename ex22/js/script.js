@@ -1,10 +1,24 @@
-var congGat = document.getElementById("cong-gat");
-var trangThai = document.getElementById("trang-thai");
+(() => {
+    "use strict";
 
-congGat.addEventListener("click", function () {
-    // Thêm/bỏ class .toi trên <body> — biến CSS tự đổi theo
-    document.body.classList.toggle("toi");
+    const congGat = document.getElementById("cong-gat");
+    const trangThai = document.getElementById("trang-thai");
 
-    var dangToi = document.body.classList.contains("toi");
-    trangThai.textContent = "Đây là giao diện ở chế độ " + (dangToi ? "TỐI" : "SÁNG") + " (đang bật).";
-});
+    // Ưu tiên lựa chọn đã lưu; nếu chưa có thì theo hệ thống (prefers-color-scheme)
+    const luu = localStorage.getItem("theme");
+    const dangToi = luu === "toi" || (luu === null && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    document.body.classList.toggle("toi", dangToi);
+    capNhat(dangToi);
+
+    function capNhat(toi) {
+        congGat.setAttribute("aria-checked", String(toi));
+        trangThai.textContent = `Đây là giao diện ở chế độ ${toi ? "TỐI" : "SÁNG"} (đang bật).`;
+    }
+
+    congGat.addEventListener("click", () => {
+        document.body.classList.toggle("toi");
+        const dangToiMoi = document.body.classList.contains("toi");
+        localStorage.setItem("theme", dangToiMoi ? "toi" : "sang");
+        capNhat(dangToiMoi);
+    });
+})();
