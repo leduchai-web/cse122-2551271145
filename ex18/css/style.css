@@ -1,3 +1,13 @@
+:root {
+    --heading-orange: #E65100;
+    --accent-green: #2E7D32;
+    --aside-bg: #f4fbf4;
+    --page-bg: #FEFDFA;
+    --text-main: #212121;
+    --page-max-width: 960px;
+    --body-font-size: 19px;
+}
+
 * {
     box-sizing: border-box;
 }
@@ -5,15 +15,21 @@
 body {
     margin: 0;
     padding: 28px 32px 40px;
-    background: #FEFDFA;
-    color: #212121;
+    background: var(--page-bg);
+    color: var(--text-main);
     font-family: "Times New Roman", Times, serif;
+}
+
+/* Khung bài báo giới hạn bề rộng */
+.trang-bai {
+    max-width: var(--page-max-width);
+    margin: 0 auto;
 }
 
 /* Tiêu đề chính 2 dòng */
 h1 {
     margin: 0 0 20px;
-    color: #E65100;
+    color: var(--heading-orange);
     font-size: 30px;
 }
 
@@ -33,18 +49,22 @@ h1 span {
 
 .cot-bai p {
     margin: 0 0 18px;
-    font-size: 19px;
+    font-size: var(--body-font-size);
     line-height: 1.75;
     text-align: justify;
 }
 
 /* Chữ cái đầu rơi — chỉ đoạn văn đầu tiên */
 .cot-bai p:first-of-type::first-letter {
-    color: #E65100;
+    color: var(--heading-orange);
     font-size: 3rem;
     font-weight: bold;
     line-height: 1;
     margin-right: 4px;
+}
+
+figure {
+    margin: 0;
 }
 
 /* Ảnh bài viết */
@@ -59,14 +79,14 @@ h1 span {
 aside {
     margin-top: 40px;
     padding: 20px 30px 24px;
-    border: 2px solid #2E7D32;
+    border: 2px solid var(--accent-green);
     border-radius: 12px;
-    background: #f4fbf4;
+    background: var(--aside-bg);
 }
 
 aside h2 {
     margin: 0 0 14px;
-    color: #2E7D32;
+    color: var(--accent-green);
     font-size: 24px;
     font-style: italic;
 }
@@ -83,4 +103,38 @@ aside li {
     margin-bottom: 12px;
     font-size: 18px;
     list-style-image: url("../images/arrow.gif");
+}
+
+aside li::marker {
+    font-size: 14px;
+}
+
+/* Responsive: 1 cột trên màn hẹp */
+@media (max-width: 768px) {
+    body {
+        padding: 20px 16px 32px;
+    }
+
+    .cot-bai {
+        grid-template-columns: 1fr;
+    }
+
+    .cot-bai img {
+        max-width: 320px;
+    }
+
+    aside ul {
+        columns: 1;
+    }
+}
+
+/* Chế độ tối */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --page-bg: #1c1917;
+        --text-main: #e7e5e4;
+        --heading-orange: #fb923c;
+        --accent-green: #86efac;
+        --aside-bg: #1f2a22;
+    }
 }
