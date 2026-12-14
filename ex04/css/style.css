@@ -1,11 +1,11 @@
 :root {
-    --xan-da-troi: #1565C0;
-    --do-drop-cap: #C62828;
-    --chu-trang: #FFFFFF;
-    --rong-bai-viet: 820px;
-    --cao-anh-toi-da: 280px;
-    --go-de: 26px;
-    --go-chu-dau: 3rem;
+    --sky-blue: #1565C0;
+    --drop-red: #C62828;
+    --text-white: #FFFFFF;
+    --article-width: 820px;
+    --image-max-height: 280px;
+    --heading-size: 26px;
+    --drop-cap-size: 3rem;
 }
 
 * {
@@ -19,7 +19,7 @@ body {
 }
 
 .bai-viet {
-    width: var(--rong-bai-viet);
+    width: var(--article-width);
     max-width: 100%;
     margin: 0 auto;
     padding: 28px;
@@ -30,10 +30,10 @@ body {
 
 .bai-viet h1 {
     margin: 0;
-    font-size: var(--go-de);
+    font-size: var(--heading-size);
     text-align: center;
     text-transform: uppercase;
-    color: var(--xan-da-troi);
+    color: var(--sky-blue);
 }
 
 .bai-viet h1 span {
@@ -44,36 +44,56 @@ body {
 .anh-banner {
     display: block;
     width: 100%;
-    max-height: var(--cao-anh-toi-da);
+    max-height: var(--image-max-height);
     margin: 16px 0;
     object-fit: cover;
     border-radius: 8px;
+    transition: transform 0.3s ease;
+}
+
+.anh-banner:hover {
+    transform: scale(1.02);
 }
 
 .bang-pho-de {
     margin: 20px 0;
     padding: 8px 14px;
-    background-color: var(--xan-da-troi);
-    color: var(--chu-trang);
+    background-color: var(--sky-blue);
+    color: var(--text-white);
     font-size: 1.05rem;
     text-align: right;
 }
 
-.bai-viet p {
+.dan-bai {
     margin: 0 0 16px;
     line-height: 1.75;
     text-align: justify;
 }
 
-.bai-viet p:last-child {
+.dan-bai:last-child {
     margin-bottom: 0;
 }
 
-.bai-viet p::first-letter {
+.dan-bai::first-letter {
     float: left;
-    font-size: var(--go-chu-dau);
+    font-size: var(--drop-cap-size);
     font-weight: bold;
     line-height: 0.85;
     padding: 0.1rem 0.35rem 0 0;
-    color: var(--do-drop-cap);
+    color: var(--drop-red);
+}
+
+/* Responsive cho màn hình nhỏ */
+@media (max-width: 600px) {
+    body {
+        padding: 16px 8px;
+    }
+
+    .bai-viet {
+        padding: 18px;
+    }
+
+    .bai-viet h1 {
+        font-size: 22px;
+    }
 }
