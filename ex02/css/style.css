@@ -18,6 +18,7 @@ body {
     padding: 32px 16px;
     font-family: "Times New Roman", Georgia, serif;
     color: var(--chu-trang);
+    background: #f5f0e1;
 }
 
 .banner {
@@ -45,6 +46,7 @@ body {
 .anh-noi {
     float: right;
     width: var(--rong-anh);
+    height: auto;
     margin: 0 0 14px 18px;
     border: 3px solid var(--vi-trang);
     border-radius: 4px;
@@ -75,5 +77,12 @@ body {
         width: 100%;
         max-width: var(--rong-anh);
         margin: 0 auto 14px;
+    }
+}
+
+/* Dark mode: nền trang tối, chữ phụ dịu hơn (giữ nguyên banner vàng đặc thù) */
+@media (prefers-color-scheme: dark) {
+    body {
+        background: #26221a;
     }
 }
