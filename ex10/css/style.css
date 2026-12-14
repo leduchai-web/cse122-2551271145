@@ -1,11 +1,12 @@
 :root {
-    --xan-co-vit: #0f766e;
-    --mau-trang: #FFFFFF;
-    --xam-nhat: #e2e8f0;
-    --xam-vi: #CBD5E1;
-    --muc-text: #0F172A;
-    --rong-the-form: 660px;
-    --go-chu-de: 22px;
+    --teal-primary: #0f766e;
+    --white: #FFFFFF;
+    --gray-light: #e2e8f0;
+    --gray-mid: #CBD5E1;
+    --text-dark: #0F172A;
+    --form-width: 660px;
+    --heading-size: 22px;
+    --page-bg: #F1F5F9;
 }
 
 * {
@@ -16,98 +17,124 @@ body {
     margin: 0;
     padding: 32px 16px;
     font-family: "Segoe UI", Arial, sans-serif;
+    background-color: var(--page-bg);
 }
 
-.the-form {
-    width: var(--rong-the-form);
+.contact-form-card {
+    width: var(--form-width);
     max-width: 100%;
     margin: 0 auto;
-    background-color: var(--mau-trang);
+    background-color: var(--white);
     border-radius: 12px;
     overflow: hidden;
     box-shadow: 0 12px 30px rgba(15, 118, 110, 0.18);
 }
 
-.the-form header {
+.contact-form-card header {
     padding: 20px 26px;
-    background-color: var(--xan-co-vit);
-    color: var(--mau-trang);
+    background-color: var(--teal-primary);
+    color: var(--white);
 }
 
-.the-form header h1 {
+.contact-form-card header h1 {
     margin: 0 0 6px;
-    font-size: var(--go-chu-de);
+    font-size: var(--heading-size);
 }
 
-.the-form header p {
+.contact-form-card header p {
     margin: 0;
     font-size: 14px;
 }
 
-.form-lien-he {
+.contact-form {
     padding: 24px 26px 26px;
 }
 
-.dong-2-cot {
+.row-2-col {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 16px;
 }
 
-.o-nhap {
+.field {
     margin-bottom: 16px;
 }
 
-.o-nhap label {
+.field label {
     display: block;
     margin-bottom: 6px;
     font-weight: 600;
-    color: var(--muc-text);
+    color: var(--text-dark);
 }
 
-.o-nhap input,
-.o-nhap select,
-.o-nhap textarea {
+.field input,
+.field select,
+.field textarea {
     width: 100%;
     padding: 9px 12px;
     font: inherit;
-    color: var(--muc-text);
-    background-color: var(--mau-trang);
-    border: 1px solid var(--xam-vi);
+    color: var(--text-dark);
+    background-color: var(--white);
+    border: 1px solid var(--gray-mid);
     border-radius: 6px;
 }
 
-.o-nhap textarea {
+.field input:hover,
+.field select:hover,
+.field textarea:hover {
+    border-color: var(--teal-primary);
+}
+
+.field input:focus-visible,
+.field select:focus-visible,
+.field textarea:focus-visible {
+    outline: 2px solid var(--teal-primary);
+    outline-offset: 1px;
+    border-color: var(--teal-primary);
+}
+
+.field textarea {
     resize: vertical;
 }
 
-.o-day-du {
+.field-full {
     margin-bottom: 20px;
 }
 
-.o-khem {
+.consent-group {
+    margin: 0 0 20px;
+    padding: 10px 14px;
+    border: 1px solid var(--gray-light);
+    border-radius: 6px;
+}
+
+.consent-group legend {
+    padding: 0 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.consent-label {
     display: flex;
     align-items: center;
     gap: 8px;
-    margin: 0 0 20px;
-}
-
-.o-khem input {
-    width: auto;
-}
-
-.o-khem label {
     font-weight: 400;
-    color: var(--muc-text);
+    color: var(--text-dark);
 }
 
-.o-nut {
+.consent-label input {
+    width: auto;
+    accent-color: var(--teal-primary);
+}
+
+.btn-row {
     display: flex;
     gap: 12px;
 }
 
-.nut-chinh,
-.nut-phu {
+.btn-primary,
+.btn-secondary {
     padding: 10px 22px;
     font: inherit;
     font-weight: 600;
@@ -115,14 +142,54 @@ body {
     cursor: pointer;
 }
 
-.nut-chinh {
-    color: var(--mau-trang);
-    background-color: var(--xan-co-vit);
-    border: 1px solid var(--xan-co-vit);
+.btn-primary {
+    color: var(--white);
+    background-color: var(--teal-primary);
+    border: 1px solid var(--teal-primary);
 }
 
-.nut-phu {
+.btn-primary:hover {
+    background-color: #0d5f58;
+}
+
+.btn-secondary {
     color: #334155;
-    background-color: var(--xam-nhat);
-    border: 1px solid var(--xam-vi);
+    background-color: var(--gray-light);
+    border: 1px solid var(--gray-mid);
+}
+
+.btn-secondary:hover {
+    background-color: #d3dbe6;
+}
+
+.btn-primary:focus-visible,
+.btn-secondary:focus-visible {
+    outline: 2px solid var(--teal-primary);
+    outline-offset: 2px;
+}
+
+/* Responsive: một cột trên màn hình nhỏ */
+@media (max-width: 640px) {
+    .row-2-col {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-form-card {
+        border-radius: 8px;
+    }
+}
+
+/* Dark mode: nền trang tối, thẻ form sẫm */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --page-bg: #0b1220;
+        --white: #101a2b;
+        --text-dark: #e2e8f0;
+        --gray-light: #24334a;
+        --gray-mid: #3b4c66;
+    }
+
+    .btn-secondary {
+        color: #e2e8f0;
+    }
 }
