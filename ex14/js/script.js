@@ -37,24 +37,15 @@
 
     const luoi = document.getElementById("luoi");
 
-    // Kết xuất lưới thẻ từ mảng dữ liệu
-    kyQuan.forEach(function (kq, i) {
-        const the = document.createElement("article");
-        the.className = "the";
-
-        const img = document.createElement("img");
-        img.src = kq.anh;
-        img.alt = (i + 1) + ". " + kq.ten;
-
-        const h2 = document.createElement("h2");
-        h2.textContent = (i + 1) + ". " + kq.ten;
-
-        const p = document.createElement("p");
-        p.textContent = kq.moTa;
-
-        the.appendChild(img);
-        the.appendChild(h2);
-        the.appendChild(p);
-        luoi.appendChild(the);
-    });
+    // Kết xuất lưới thẻ từ mảng dữ liệu bằng template literal
+    luoi.innerHTML = kyQuan
+        .map(
+            (kq, i) => `
+        <article class="the">
+            <img src="${kq.anh}" alt="${i + 1}. ${kq.ten}" width="400" height="150" loading="lazy" decoding="async">
+            <h2>${i + 1}. ${kq.ten}</h2>
+            <p>${kq.moTa}</p>
+        </article>`
+        )
+        .join("");
 })();

@@ -1,3 +1,13 @@
+:root {
+    --green-header: #2E7D32;
+    --yellow-title: #FFEB3B;
+    --green-deep: #1b5e20;
+    --border-soft: #e0e6df;
+    --card-bg: #FFFFFF;
+    --page-bg: #FFFFFF;
+    --text-main: #333333;
+}
+
 * {
     box-sizing: border-box;
 }
@@ -5,14 +15,14 @@
 body {
     margin: 0;
     font-family: Arial, "Helvetica Neue", sans-serif;
-    background: #FFFFFF;
-    color: #333333;
+    background: var(--page-bg);
+    color: var(--text-main);
 }
 
 /* 1. Dải tiêu đề */
 header {
-    background: #2E7D32;
-    color: #FFEB3B;
+    background: var(--green-header);
+    color: var(--yellow-title);
     text-align: center;
     padding: 18px;
 }
@@ -24,10 +34,10 @@ header h1 {
 
 /* 2. Đoạn dẫn nhập */
 .dannhap {
-    color: #1b5e20;
+    color: var(--green-deep);
     font-style: italic;
     padding: 14px 24px;
-    border-bottom: 1px solid #e0e6df;
+    border-bottom: 1px solid var(--border-soft);
     margin: 0;
 }
 
@@ -41,10 +51,10 @@ header h1 {
 
 /* Mỗi thẻ kỳ quan */
 .the {
-    border: 1px solid #e0e6df;
+    border: 1px solid var(--border-soft);
     border-radius: 8px;
     overflow: hidden;
-    background: #FFFFFF;
+    background: var(--card-bg);
 }
 
 .the img {
@@ -52,11 +62,11 @@ header h1 {
     height: 150px;
     object-fit: cover;
     display: block;
-    border-bottom: 3px solid #2E7D32;
+    border-bottom: 3px solid var(--green-header);
 }
 
 .the h2 {
-    color: #2E7D32;
+    color: var(--green-header);
     font-size: 19px;
     margin: 14px 16px 8px;
 }
@@ -64,4 +74,32 @@ header h1 {
 .the p {
     margin: 0 16px 16px;
     line-height: 1.5;
+}
+
+/* Responsive: giảm số cột trên màn hình nhỏ */
+@media (max-width: 900px) {
+    .luoi-ky-quan {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .luoi-ky-quan {
+        grid-template-columns: 1fr;
+    }
+
+    header h1 {
+        font-size: 22px;
+    }
+}
+
+/* Dark mode: nền tối, thẻ sẫm, giữ dải xanh đặc trưng */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --page-bg: #101418;
+        --card-bg: #1a2129;
+        --text-main: #d7e0d8;
+        --border-soft: #2c3830;
+        --green-deep: #81c784;
+    }
 }
