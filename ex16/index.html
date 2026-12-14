@@ -3,11 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Bài 16 CSE122: Ứng dụng Quản lý danh sách việc cần làm (To-do List) — thêm, đánh dấu hoàn thành, xoá và bộ đếm bằng JavaScript.">
     <title>Bài 16: Ứng dụng Quản lý danh sách việc cần làm (Todo List)</title>
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
 </head>
 <body>
-    <article class="ung-dung">
+    <main class="ung-dung">
         <!-- 1. Phần đầu: nền tím đậm, chữ trắng -->
         <header>
             <h1>Danh sách việc cần làm</h1>
@@ -16,17 +18,18 @@
 
         <!-- 2. Thanh nhập: <form> hỗ trợ cả nút Thêm lẫn phím Enter -->
         <form class="thanh-nhap" id="form-them">
-            <input type="text" id="o-nhap" placeholder="Nhập công việc mới..." autocomplete="off">
+            <label class="visually-hidden" for="o-nhap">Nội dung công việc mới</label>
+            <input type="text" id="o-nhap" placeholder="Nhập công việc mới..." autocomplete="off" aria-describedby="tb-loi-nhap">
+            <span class="tb-loi" id="tb-loi-nhap" role="alert" hidden>Vui lòng nhập nội dung công việc!</span>
             <button type="submit">Thêm</button>
         </form>
 
         <!-- 3. Danh sách công việc: các <li> được kết xuất từ mảng trạng thái trong script.js -->
         <ul id="danh-sach"></ul>
+        <p class="trang-thai" id="trang-thai" hidden>Chưa có công việc nào — hãy thêm việc mới!</p>
 
         <!-- 4. Chân danh sách: bộ đếm tự động -->
         <div class="chan-trang" id="chan-trang">Còn 0 việc chưa hoàn thành</div>
-    </article>
-
-    <script src="js/script.js"></script>
+    </main>
 </body>
 </html>
