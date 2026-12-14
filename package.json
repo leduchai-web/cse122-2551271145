@@ -1,0 +1,13 @@
+{
+  "name": "cse122-2551271145",
+  "version": "1.0.0",
+  "description": "Bài tập môn CSE122 - Lập trình Web (Đại học Thăng Long): các bài ex12, ex13, ... nộp tại KTZSmartLMS",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve .",
+    "ex12": "npx serve ex12"
+  },
+  "keywords": ["cse122", "thang-long", "html", "css", "javascript"],
+  "author": "Lê Đức Hải (2551271145)",
+  "license": "MIT"
+}
