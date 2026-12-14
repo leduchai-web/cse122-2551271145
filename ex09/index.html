@@ -3,49 +3,56 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Bài 09 CSE122: Trang Hồ sơ cá nhân trực tuyến (CV Online) — layout Grid 2 cột, sidebar gradient, chip kỹ năng.">
     <title>Hồ sơ cá nhân – Nguyễn Văn An</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <article class="the-cv">
-        <aside class="cot-trai">
-            <div class="avatar">NA</div>
+    <main>
+        <article class="cv-card">
+            <aside class="sidebar">
+                <header>
+                    <div class="avatar" role="img" aria-label="Ảnh đại diện Nguyễn Văn An">NA</div>
 
-            <h1>Nguyễn Văn An</h1>
-            <p class="chuc-danh">Sinh viên CNTT · K67</p>
+                    <h1>Nguyễn Văn An</h1>
+                    <p class="job-title">Sinh viên CNTT · K67</p>
+                </header>
 
-            <ul class="lien-he">
-                <li>Email: an.nv@tlu.edu.vn</li>
-                <li>Điện thoại: 0987 654 321</li>
-                <li>Địa chỉ: Hà Nội</li>
-                <li>GitHub: github.com/annv</li>
-            </ul>
-        </aside>
+                <ul class="contact-list">
+                    <li>Email: <a href="mailto:an.nv@tlu.edu.vn">an.nv@tlu.edu.vn</a></li>
+                    <li>Điện thoại: <a href="tel:0987654321">0987 654 321</a></li>
+                    <li>Địa chỉ: Hà Nội</li>
+                    <li>GitHub: <a href="https://github.com" target="_blank" rel="noopener">github.com/annv</a></li>
+                </ul>
+            </aside>
 
-        <section class="cot-phai">
-            <h3>Giới thiệu</h3>
-            <p>
-                Sinh viên năm 3 ngành Công nghệ thông tin, yêu thích lập trình web và thiết kế
-                giao diện. Đang tìm cơ hội thực tập vị trí Front-end Developer.
-            </p>
+            <section class="main-content">
+                <h2>Giới thiệu</h2>
+                <p>
+                    Sinh viên năm 3 ngành Công nghệ thông tin, yêu thích lập trình web và thiết kế
+                    giao diện. Đang tìm cơ hội thực tập vị trí Front-end Developer.
+                </p>
 
-            <h3>Kỹ năng</h3>
-            <ul class="danh-sach-chip">
-                <li class="chip">HTML5</li>
-                <li class="chip">CSS3</li>
-                <li class="chip">JavaScript</li>
-                <li class="chip">Bootstrap</li>
-                <li class="chip">Git</li>
-            </ul>
+                <h2>Kỹ năng</h2>
+                <ul class="chip-list">
+                    <li class="chip">HTML5</li>
+                    <li class="chip">CSS3</li>
+                    <li class="chip">JavaScript</li>
+                    <li class="chip">Bootstrap</li>
+                    <li class="chip">Git</li>
+                </ul>
 
-            <h3>Học vấn</h3>
-            <p>2023 – nay: Trường Đại học Thủy lợi (TLU), ngành Công nghệ thông tin.</p>
+                <h2>Học vấn</h2>
+                <p>2023 – nay: Trường Đại học Thủy lợi (TLU), ngành Công nghệ thông tin.</p>
 
-            <h3>Liên kết</h3>
-            <p class="lien-ket">
-                <a href="#">Portfolio</a> · <a href="#">Facebook</a> · <a href="#">LinkedIn</a>
-            </p>
-        </section>
-    </article>
+                <h2>Liên kết</h2>
+                <p class="profile-links">
+                    <a href="https://github.com" target="_blank" rel="noopener">Portfolio</a> ·
+                    <a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a> ·
+                    <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+                </p>
+            </section>
+        </article>
+    </main>
 </body>
 </html>

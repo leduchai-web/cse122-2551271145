@@ -1,11 +1,14 @@
 :root {
-    --xan-cv: #1565C0;
-    --xan-cv-tham: #0d3f7a;
-    --mau-trang: #FFFFFF;
-    --xan-nhat: #e3ebf5;
-    --rong-the-cv: 860px;
-    --duong-kinh-avatar: 110px;
-    --go-chip: 999px;
+    --primary-blue: #1565C0;
+    --dark-blue: #0d3f7a;
+    --white: #FFFFFF;
+    --card-bg: #FFFFFF;
+    --light-blue: #e3ebf5;
+    --card-width: 860px;
+    --avatar-size: 110px;
+    --chip-radius: 999px;
+    --page-bg: #F4F6F9;
+    --text-color: #1A1A1A;
 }
 
 * {
@@ -16,12 +19,14 @@ body {
     margin: 0;
     padding: 32px 16px;
     font-family: "Segoe UI", Arial, sans-serif;
+    background-color: var(--page-bg);
+    color: var(--text-color);
 }
 
-.the-cv {
+.cv-card {
     display: grid;
     grid-template-columns: 280px 1fr;
-    width: var(--rong-the-cv);
+    width: var(--card-width);
     max-width: 100%;
     margin: 0 auto;
     border-radius: 12px;
@@ -29,38 +34,38 @@ body {
     box-shadow: 0 12px 30px rgba(21, 101, 192, 0.18);
 }
 
-.cot-trai {
+.sidebar {
     padding: 28px 22px;
-    background: linear-gradient(180deg, var(--xan-cv), var(--xan-cv-tham));
-    color: var(--mau-trang);
+    background: linear-gradient(180deg, var(--primary-blue), var(--dark-blue));
+    color: var(--white);
 }
 
 .avatar {
-    width: var(--duong-kinh-avatar);
-    height: var(--duong-kinh-avatar);
+    width: var(--avatar-size);
+    height: var(--avatar-size);
     margin: 0 auto 16px;
     display: flex;
     align-items: center;
     justify-content: center;
     border-radius: 50%;
-    background-color: var(--mau-trang);
-    color: var(--xan-cv);
+    background-color: var(--card-bg);
+    color: var(--primary-blue);
     font-size: 2.2rem;
     font-weight: 700;
 }
 
-.cot-trai h1 {
+.sidebar h1 {
     margin: 0;
     font-size: 22px;
     text-align: center;
 }
 
-.chuc-danh {
+.job-title {
     margin: 4px 0 24px;
     text-align: center;
 }
 
-.lien-he {
+.contact-list {
     margin: 0;
     padding: 0;
     list-style-type: none;
@@ -68,31 +73,41 @@ body {
     line-height: 1.9;
 }
 
-.cot-phai {
-    padding: 24px 30px 28px;
-    background-color: var(--mau-trang);
-    color: #1A1A1A;
+.contact-list a {
+    color: var(--white);
+    text-decoration: none;
+    border-radius: 4px;
 }
 
-.cot-phai h3 {
+.contact-list a:hover {
+    text-decoration: underline;
+}
+
+.main-content {
+    padding: 24px 30px 28px;
+    background-color: var(--card-bg);
+    color: var(--text-color);
+}
+
+.main-content h2 {
     margin: 22px 0 10px;
     padding-bottom: 6px;
     font-size: 17px;
-    color: var(--xan-cv);
-    border-bottom: 2px solid var(--xan-nhat);
+    color: var(--primary-blue);
+    border-bottom: 2px solid var(--light-blue);
 }
 
-.cot-phai h3:first-child {
+.main-content h2:first-child {
     margin-top: 0;
 }
 
-.cot-phai p {
+.main-content p {
     margin: 0;
     line-height: 1.7;
     text-align: justify;
 }
 
-.danh-sach-chip {
+.chip-list {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
@@ -103,12 +118,53 @@ body {
 
 .chip {
     padding: 5px 14px;
-    border-radius: var(--go-chip);
-    background-color: var(--xan-nhat);
-    color: var(--xan-cv);
+    border-radius: var(--chip-radius);
+    background-color: var(--light-blue);
+    color: var(--primary-blue);
     font-size: 14px;
 }
 
-.lien-ket a {
-    color: var(--xan-cv);
+.profile-links a {
+    color: var(--primary-blue);
+    text-decoration: none;
+    border-radius: 4px;
+}
+
+.profile-links a:hover {
+    text-decoration: underline;
+}
+
+.profile-links a:focus-visible,
+.contact-list a:focus-visible {
+    outline: 2px solid var(--primary-blue);
+    outline-offset: 2px;
+}
+
+/* Responsive: một cột trên màn hình nhỏ */
+@media (max-width: 640px) {
+    body {
+        padding: 16px 8px;
+    }
+
+    .cv-card {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Dark mode: nền trang và thẻ tối, giữ sidebar xanh đặc trưng */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --page-bg: #121212;
+        --card-bg: #1E2228;
+        --text-color: #E5E7EB;
+        --light-blue: #2A3644;
+    }
+
+    .contact-list a {
+        color: #BFDBFE;
+    }
+
+    .profile-links a {
+        color: #93C5FD;
+    }
 }
