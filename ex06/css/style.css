@@ -37,9 +37,35 @@ h1 {
     align-items: start;
 }
 
+.cot-anh {
+    margin: 0;
+}
+
 .cot-anh img {
     display: block;
     margin: 0 auto;
+    max-width: 100%;
+    height: auto;
+}
+
+.cot-anh figcaption {
+    margin-top: 8px;
+    font-size: 14px;
+    font-style: italic;
+    text-align: center;
+    color: var(--cam-dam);
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
 }
 
 table {
@@ -78,4 +104,29 @@ td:first-child {
 th:last-child,
 td:last-child {
     text-align: left;
+}
+
+/* Responsive: một cột trên màn hình nhỏ */
+@media (max-width: 600px) {
+    .bo-cuc {
+        grid-template-columns: 1fr;
+    }
+
+    .cot-anh img {
+        max-width: 220px;
+    }
+}
+
+/* Dark mode: nền và bảng tối hơn, giữ header cam đặc trưng */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --kem-nen-trang: #241f18;
+        --mau-trang: #2e2a24;
+        --kem-nhat: #35302a;
+        --ke-ngang: #4a443a;
+    }
+
+    body {
+        color: #EDE7DC;
+    }
 }

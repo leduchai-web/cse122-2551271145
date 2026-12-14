@@ -3,19 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Bài 06 CSE122: Bảng danh sách Các món ngon Hà Nội — bố cục hai cột, bảng header cam, hàng xen kẽ.">
     <title>Các món ngon Hà Nội</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <h1>Các món ngon Hà Nội</h1>
+    <header>
+        <h1>Các món ngon Hà Nội</h1>
+    </header>
 
-    <div class="bo-cuc">
-        <div class="cot-anh">
-            <img src="images/bat.gif" alt="Bát món ngon Hà Nội">
-        </div>
+    <main class="bo-cuc">
+        <figure class="cot-anh">
+            <img src="images/bat.gif" alt="Bát món ngon Hà Nội" width="168" height="163">
+            <figcaption>Món ngon Hà Nội</figcaption>
+        </figure>
 
         <div class="cot-bang">
-            <table>
+            <table aria-label="Danh sách 8 món ngon Hà Nội">
+                <caption class="visually-hidden">Danh sách các món ngon Hà Nội</caption>
                 <thead>
                     <tr>
                         <th>STT</th>
@@ -58,6 +63,6 @@
                 </tbody>
             </table>
         </div>
-    </div>
+    </main>
 </body>
 </html>
