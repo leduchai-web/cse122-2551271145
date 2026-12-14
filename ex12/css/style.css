@@ -1,5 +1,28 @@
 /* Bài 12: Ứng dụng In lịch tờ theo Ngày – Tháng – Năm */
 
+:root {
+    --do: #C62828;
+    --xanh: #1565C0;
+    --xanh-tham: #0D47A1;
+    --nen-khung: rgba(255, 255, 255, 0.94);
+    --nen-to-lich: #FFFFFF;
+    --chu-khung: #111111;
+    --vien-nhat: #cccccc;
+}
+
+/* Dark mode theo hệ điều hành */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --do: #ef5350;
+        --xanh: #64b5f6;
+        --xanh-tham: #90caf9;
+        --nen-khung: rgba(30, 30, 30, 0.94);
+        --nen-to-lich: #1e1e1e;
+        --chu-khung: #f5f5f5;
+        --vien-nhat: #444444;
+    }
+}
+
 * {
     box-sizing: border-box;
 }
@@ -11,8 +34,9 @@ body {
     align-items: center;
     justify-content: center;
     font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--chu-khung);
     /* Ảnh nền lặp Nen.gif */
-    background: url("../images/Nen.gif") repeat;
+    background: url("../images/background.gif") repeat;
     padding: 20px;
 }
 
@@ -20,7 +44,7 @@ body {
 .khung-bai {
     width: 420px;
     max-width: 100%;
-    background: rgba(255, 255, 255, 0.94);
+    background: var(--nen-khung);
     border-radius: 10px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
     padding: 24px;
@@ -29,8 +53,8 @@ body {
 
 /* Tờ lịch bloc: viền 1px solid #ccc, nền #FFFFFF */
 .to-lich {
-    border: 1px solid #ccc;
-    background: #FFFFFF;
+    border: 1px solid var(--vien-nhat);
+    background: var(--nen-to-lich);
     border-radius: 8px;
     padding: 16px;
 }
@@ -41,19 +65,19 @@ body {
 
 /* Năm: đỏ #C62828, 14px */
 .nam {
-    color: #C62828;
+    color: var(--do);
     font-size: 14px;
 }
 
 /* Tháng: xanh #1565C0, 18px */
 .thang {
-    color: #1565C0;
+    color: var(--xanh);
     font-size: 18px;
 }
 
 /* Số ngày: đỏ #C62828, 52px, in đậm */
 .ngay {
-    color: #C62828;
+    color: var(--do);
     font-size: 52px;
     font-weight: bold;
     line-height: 1.1;
@@ -61,13 +85,13 @@ body {
 
 /* Thứ trong tuần: xanh #1565C0, 18px */
 .thu {
-    color: #1565C0;
+    color: var(--xanh);
     font-size: 18px;
 }
 
 /* Dòng lời chào: #C62828, 17px, nghiêng, margin 16px 0 */
 .chao {
-    color: #C62828;
+    color: var(--do);
     font-size: 17px;
     font-style: italic;
     margin: 16px 0;
@@ -75,7 +99,7 @@ body {
 
 /* Biểu mẫu tra cứu: viền 2px solid #1565C0, bo góc 8px, flex */
 #form-lich {
-    border: 2px solid #1565C0;
+    border: 2px solid var(--xanh);
     border-radius: 8px;
     padding: 14px;
     display: flex;
@@ -89,29 +113,68 @@ body {
     display: flex;
     flex-direction: column;
     font-size: 12px;
-    color: #1565C0;
+    color: var(--xanh);
     gap: 4px;
 }
 
 #form-lich input {
     width: 64px;
     padding: 6px;
-    border: 1px solid #ccc;
+    border: 1px solid var(--vien-nhat);
     border-radius: 4px;
     text-align: center;
     font-size: 14px;
+    background: var(--nen-to-lich);
+    color: var(--chu-khung);
 }
 
 #form-lich button {
     padding: 8px 16px;
     border: none;
     border-radius: 4px;
-    background: #1565C0;
+    background: var(--xanh);
     color: #FFFFFF;
     font-size: 14px;
     cursor: pointer;
 }
 
 #form-lich button:hover {
-    background: #0D47A1;
+    background: var(--xanh-tham);
+}
+
+#form-lich button:focus-visible {
+    outline: 3px solid var(--do);
+    outline-offset: 2px;
+}
+
+#form-lich input:focus-visible {
+    outline: 2px solid var(--xanh);
+    outline-offset: 1px;
+}
+
+/* Thông báo lỗi ngày không hợp lệ */
+.tb-loi {
+    margin: 10px 0 0;
+    color: var(--do);
+    font-size: 14px;
+}
+
+/* Màn hình nhỏ */
+@media (max-width: 480px) {
+    .khung-bai {
+        padding: 16px;
+    }
+
+    .ngay {
+        font-size: 44px;
+    }
+
+    #form-lich {
+        gap: 8px;
+        padding: 10px;
+    }
+
+    #form-lich input {
+        width: 56px;
+    }
 }

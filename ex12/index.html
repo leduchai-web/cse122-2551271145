@@ -7,33 +7,38 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <div class="khung-bai">
+    <main class="khung-bai">
         <!-- 1. Khung tờ lịch ở trên -->
-        <div class="to-lich" id="ket-qua">
+        <section class="to-lich" id="ket-qua" aria-label="Kết quả tờ lịch" aria-live="polite">
             <div class="nam" id="hien-nam">2026</div>
             <div class="thang" id="hien-thang">Tháng 12</div>
             <div class="ngay" id="hien-ngay">24</div>
             <div class="thu" id="hien-thu">Thứ hai</div>
-        </div>
+        </section>
 
         <!-- 2. Dòng lời chào ở giữa -->
         <p class="chao" id="loi-chao">Chào buổi sáng!</p>
 
         <!-- 3. Biểu mẫu nhập ở dưới -->
-        <form id="form-lich">
-            <label for="ngay">Ngày
-                <input type="number" id="ngay" name="ngay" min="1" max="31" value="24">
-            </label>
-            <label for="thang">Tháng
-                <input type="number" id="thang" name="thang" min="1" max="12" value="12">
-            </label>
-            <label for="nam">Năm
-                <input type="number" id="nam" name="nam" min="1" max="9999" value="2026">
-            </label>
-            <button type="submit">In lịch</button>
-        </form>
-    </div>
+        <section class="kho-bieu-mau" aria-label="Biểu mẫu tra cứu ngày">
+            <form id="form-lich">
+                <label for="ngay">Ngày
+                    <input type="number" id="ngay" name="ngay" min="1" max="31" value="24">
+                </label>
+                <label for="thang">Tháng
+                    <input type="number" id="thang" name="thang" min="1" max="12" value="12">
+                </label>
+                <label for="nam">Năm
+                    <input type="number" id="nam" name="nam" min="1" max="9999" value="2026">
+                </label>
+                <button type="submit">In lịch</button>
+            </form>
+            <p class="tb-loi" id="tb-loi" role="alert" hidden>
+                Ngày không hợp lệ — vui lòng nhập lại (ví dụ: tháng 2 không có ngày 31).
+            </p>
+        </section>
+    </main>
 
-    <script src="js/script.js"></script>
+    <script src="js/script.js" defer></script>
 </body>
 </html>
