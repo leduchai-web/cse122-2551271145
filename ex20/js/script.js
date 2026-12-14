@@ -1,15 +1,30 @@
-var anh = document.getElementById("anh");
-var cacNut = document.querySelectorAll("#thanh-nut button");
+(() => {
+    "use strict";
 
-cacNut.forEach(function (nut) {
-    nut.addEventListener("click", function () {
-        // Gạt bỏ nút đang chọn, tô xanh nút vừa bấm
-        cacNut.forEach(function (n) {
+    const anh = document.getElementById("anh");
+    const thanhNut = document.getElementById("thanh-nut");
+    const cacNut = thanhNut.querySelectorAll("button");
+
+    // Chuyển ảnh sang hiệu ứng tương ứng (định nghĩa trong style.css)
+    const chonHieuUng = (ten) => {
+        anh.className = `hieu-ung-${ten}`;
+    };
+
+    // Gạt nút đang chọn, tô xanh + cập nhật aria-pressed cho nút vừa bấm
+    const danhDauNut = (nutDuocChon) => {
+        cacNut.forEach((n) => {
             n.classList.remove("chon");
+            n.setAttribute("aria-pressed", "false");
         });
-        nut.classList.add("chon");
+        nutDuocChon.classList.add("chon");
+        nutDuocChon.setAttribute("aria-pressed", "true");
+    };
 
-        // Chuyển ảnh sang hiệu ứng tương ứng (định nghĩa trong style.css)
-        anh.className = "hieu-ung-" + nut.getAttribute("data-hieu-ung");
+    // Event delegation cho toàn thanh nút
+    thanhNut.addEventListener("click", (event) => {
+        const nut = event.target.closest("button[data-hieu-ung]");
+        if (!nut) { return; }
+        danhDauNut(nut);
+        chonHieuUng(nut.dataset.hieuUng);
     });
-});
+})();

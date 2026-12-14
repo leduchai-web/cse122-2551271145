@@ -1,3 +1,17 @@
+:root {
+    --page-bg: #070c11;
+    --frame-bg: #1c2226;
+    --btn-bg: #1d272d;
+    --btn-bg-hover: #2a353d;
+    --btn-border: #30393f;
+    --btn-text: #e6edf3;
+    --accent-blue: #0d6efd;
+    --text-white: #FFFFFF;
+    --frame-width: 680px;
+    --controls-width: 1040px;
+    --image-size: 260px;
+}
+
 * {
     box-sizing: border-box;
 }
@@ -9,23 +23,31 @@ body {
     flex-direction: column;
     align-items: center;
     padding: 40px 24px 60px;
-    background: #070c11;
+    background: var(--page-bg);
     font-family: Arial, "Helvetica Neue", sans-serif;
+}
+
+main {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 /* Khung trưng bày ảnh */
 .khung-anh {
-    width: 680px;
+    width: var(--frame-width);
     max-width: 100%;
+    margin: 0;
     padding: 28px 36px 24px;
-    background: #1c2226;
+    background: var(--frame-bg);
     border-radius: 12px;
     text-align: center;
 }
 
 .khung-anh img {
     display: block;
-    width: 260px;
+    width: var(--image-size);
     max-width: 100%;
     height: auto;
     margin: 0 auto;
@@ -51,14 +73,14 @@ body {
     justify-content: center;
     gap: 12px;
     margin-top: 30px;
-    max-width: 1040px;
+    max-width: var(--controls-width);
 }
 
 .thanh-nut button {
     padding: 10px 24px;
-    background: #1d272d;
-    color: #e6edf3;
-    border: 1px solid #30393f;
+    background: var(--btn-bg);
+    color: var(--btn-text);
+    border: 1px solid var(--btn-border);
     border-radius: 8px;
     font-size: 19px;
     cursor: pointer;
@@ -66,13 +88,18 @@ body {
 }
 
 .thanh-nut button:hover {
-    background: #2a353d;
+    background: var(--btn-bg-hover);
+}
+
+.thanh-nut button:focus-visible {
+    outline: 2px solid var(--accent-blue);
+    outline-offset: 2px;
 }
 
 .thanh-nut button.chon {
-    background: #0d6efd;
-    border-color: #0d6efd;
-    color: #FFFFFF;
+    background: var(--accent-blue);
+    border-color: var(--accent-blue);
+    color: var(--text-white);
 }
 
 /* 13 hiệu ứng ảnh */
@@ -89,3 +116,38 @@ body {
 .hieu-ung-wave       { filter: url(#song); }
 .hieu-ung-mask       { filter: grayscale(1) opacity(0.55) brightness(1.3); }
 .hieu-ung-alpha      { filter: opacity(0.3); }
+
+/* Responsive */
+@media (max-width: 768px) {
+    body {
+        padding: 24px 12px 40px;
+    }
+
+    .khung-anh {
+        padding: 18px 16px 16px;
+    }
+
+    .chu-nghe {
+        font-size: 30px;
+    }
+
+    .thanh-nut {
+        gap: 8px;
+    }
+
+    .thanh-nut button {
+        padding: 8px 16px;
+        font-size: 16px;
+    }
+}
+
+/* Tôn trọng tuỳ chọn giảm chuyển động của hệ thống */
+@media (prefers-reduced-motion: reduce) {
+    .khung-anh img {
+        transition: none;
+    }
+
+    .thanh-nut button {
+        transition: none;
+    }
+}
