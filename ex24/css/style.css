@@ -1,5 +1,20 @@
 /* Bài 24 — Bảng giá dịch vụ 3 gói chuyên nghiệp (Pricing Table) */
 
+:root {
+    --accent-indigo: #4f46e5;
+    --accent-indigo-dark: #4338ca;
+    --page-bg: #eef2ff;
+    --card-bg: #ffffff;
+    --text-main: #0f172a;
+    --text-soft: #1e293b;
+    --text-body: #334155;
+    --text-muted: #64748b;
+    --badge-bg: #e0e7ff;
+    --btn-bg: #f1f5f9;
+    --btn-bg-hover: #e2e8f0;
+    --grid-max-width: 1200px;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -8,8 +23,8 @@
 
 body {
     font-family: "Segoe UI", Roboto, Arial, sans-serif;
-    background: #eef2ff;
-    color: #0f172a;
+    background: var(--page-bg);
+    color: var(--text-main);
     padding: 48px 24px 72px;
 }
 
@@ -22,13 +37,13 @@ body {
 .dau-trang h1 {
     font-size: 40px;
     font-weight: 800;
-    color: #0f172a;
+    color: var(--text-main);
     margin-bottom: 12px;
 }
 
 .mo-dau {
     font-size: 18px;
-    color: #64748b;
+    color: var(--text-muted);
 }
 
 /* ===== Lưới 3 gói ===== */
@@ -37,7 +52,7 @@ body {
     grid-template-columns: repeat(3, 1fr);
     gap: 28px;
     align-items: stretch;
-    max-width: 1200px;
+    max-width: var(--grid-max-width);
     margin: 0 auto;
 }
 
@@ -45,7 +60,7 @@ body {
 .plan {
     display: flex;
     flex-direction: column;
-    background: #ffffff;
+    background: var(--card-bg);
     border: 2px solid transparent;
     border-radius: 16px;
     padding: 32px 28px;
@@ -56,11 +71,12 @@ body {
 
 .plan:hover {
     transform: translateY(-6px);
+    box-shadow: 0 16px 30px rgba(15, 23, 42, 0.14);
 }
 
 /* Gói Pro nổi bật ở giữa */
 .plan.hot {
-    border: 2px solid #4f46e5;
+    border: 2px solid var(--accent-indigo);
     transform: translateY(-10px);
     box-shadow: 0 16px 34px rgba(79, 70, 229, 0.22);
 }
@@ -72,8 +88,8 @@ body {
 /* ===== Nhãn gói ===== */
 .huy-hieu {
     align-self: center;
-    background: #e0e7ff;
-    color: #4338ca;
+    background: var(--badge-bg);
+    color: var(--accent-indigo-dark);
     font-size: 13px;
     font-weight: 700;
     text-transform: uppercase;
@@ -86,7 +102,7 @@ body {
 .ten-goi {
     font-size: 28px;
     font-weight: 700;
-    color: #1e293b;
+    color: var(--text-soft);
     margin-bottom: 14px;
 }
 
@@ -98,13 +114,13 @@ body {
 .cong-so {
     font-size: 46px;
     font-weight: 800;
-    color: #0f172a;
+    color: var(--text-main);
 }
 
 .don-vi {
     font-size: 17px;
     font-weight: 600;
-    color: #64748b;
+    color: var(--text-muted);
     margin-left: 4px;
 }
 
@@ -117,38 +133,68 @@ body {
 
 .quyen-loi li {
     font-size: 17px;
-    color: #334155;
+    color: var(--text-body);
     padding: 8px 0;
 }
 
-/* ===== Nút ===== */
+.quyen-loi li::before {
+    content: "✓ ";
+    color: var(--accent-indigo);
+    font-weight: 700;
+}
+
+/* ===== Nút CTA ===== */
 .nut {
     display: block;
-    background: #f1f5f9;
-    color: #1e293b;
+    width: 100%;
+    background: var(--btn-bg);
+    color: var(--text-soft);
+    font-family: inherit;
     font-size: 17px;
     font-weight: 700;
-    text-decoration: none;
+    border: none;
     padding: 15px 0;
     border-radius: 10px;
+    cursor: pointer;
     transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .nut:hover {
-    background: #e2e8f0;
+    background: var(--btn-bg-hover);
+}
+
+.nut:focus-visible {
+    outline: 3px solid var(--accent-indigo);
+    outline-offset: 2px;
 }
 
 .nut-chinh {
-    background: #4f46e5;
+    background: var(--accent-indigo);
     color: #ffffff;
 }
 
 .nut-chinh:hover {
-    background: #4338ca;
+    background: var(--accent-indigo-dark);
+}
+
+/* ===== Chân trang ===== */
+.chan-trang {
+    margin-top: 56px;
+    text-align: center;
+    font-size: 15px;
+    color: var(--text-muted);
 }
 
 /* ===== Màn hình hẹp ===== */
 @media (max-width: 768px) {
+    body {
+        padding: 28px 16px 48px;
+    }
+
+    .dau-trang h1 {
+        font-size: 30px;
+    }
+
     .bang-gia {
         grid-template-columns: 1fr;
     }
@@ -159,5 +205,20 @@ body {
 
     .plan.hot:hover {
         transform: translateY(-6px);
+    }
+}
+
+/* Chế độ tối */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --page-bg: #0b1220;
+        --card-bg: #111827;
+        --text-main: #f1f5f9;
+        --text-soft: #e2e8f0;
+        --text-body: #cbd5e1;
+        --text-muted: #94a3b8;
+        --badge-bg: #312e81;
+        --btn-bg: #1e293b;
+        --btn-bg-hover: #334155;
     }
 }
